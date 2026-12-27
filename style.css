@@ -3,12 +3,21 @@
 
 :root{
   --ink:#16181c; --soft:#50565e; --line:#c9ced1; --ground:#f2f4f4; --accent:#ff7a45;
+  --coast:#ffd21a; --fjord:#b02a20; --bunker:#0f4a3a; --iron:#35566b;
+  --sand:#1558c0; --toy:#7cc04b; --violet:#5538c4;
+  --out:cubic-bezier(.16,1,.3,1);
   --wide:"Special Gothic Expanded One",sans-serif;
   --gap:24px; --page:1320px; --bar:56px;
 }
 *{box-sizing:border-box;margin:0}
+/* One colour per game: --c is the field, --t the text on it, --b the play button, --bt its text */
+.c-coast-racer{--c:var(--coast);--t:var(--ink);--b:var(--ink);--bt:#fff}
+.c-fjordkrim{--c:var(--fjord)}.c-bunkered{--c:var(--bunker)}.c-ironshore{--c:var(--iron)}
+.c-sand-city{--c:var(--sand)}.c-pip{--c:var(--violet)}
+.c-plastic-peloton{--c:var(--toy);--t:var(--ink);--b:var(--ink);--bt:#fff}
+.game,.small{--on:var(--t,#fff);--btn:var(--b,#fff);--btnt:var(--bt,var(--ink))}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 24px);background:var(--ground)}
-body{font:400 18px/1.5 "Special Gothic",sans-serif;color:var(--ink)}
+body{overflow-x:clip;font:400 18px/1.5 "Special Gothic",sans-serif;color:var(--ink)}
 img{display:block;width:100%;height:auto}
 a{color:inherit;text-underline-offset:.25em}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -20,19 +29,22 @@ h1,h3{font-family:var(--wide);letter-spacing:-.03em}
 
 /* Bar */
 .bar{position:sticky;top:0;z-index:2;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--ground);border-bottom:1px solid var(--line);font-size:16px}
+.bar div a{transition:box-shadow .3s,color .3s}
 .bar a{text-decoration:none;white-space:nowrap;padding:14px 0}
 .bar div{display:flex;gap:22px;color:var(--soft)}
 .bar div a:hover{color:var(--ink)}
-.bar [aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--accent)}
+.bar [aria-current]{color:var(--ink);box-shadow:inset 0 -5px var(--c)}
 .home{font-weight:700}
 
 /* First screen */
-.open{height:calc(100svh - var(--bar));min-height:560px;max-height:1000px;display:grid;grid-template:auto 1fr auto/1fr minmax(0,24em);gap:28px var(--gap);padding-top:36px}
+.open{background:var(--accent);height:calc(100svh - var(--bar));min-height:560px;max-height:1000px;display:grid;grid-template:auto 1fr auto/1fr minmax(0,24em);gap:28px var(--gap);padding-top:36px}
 h1{font-size:clamp(44px,6.2vw,88px);line-height:.95}
 .open>p{align-self:end;font-size:20px;line-height:1.4}
 .heads{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
 .heads a{min-height:0;display:flex;flex-direction:column;gap:10px;font-size:16px;text-decoration:none}
-.heads img{flex:1;min-height:0;object-fit:cover}
+.heads b{flex:1;min-height:0;overflow:hidden}
+.heads img{height:100%;object-fit:cover;transition:transform 1.1s var(--out)}
+.heads a:hover img{transform:scale(1.06)}
 .heads a:first-child img{object-position:52% 50%}
 .heads a:nth-child(2) img{object-position:88% 50%}
 .heads a:nth-child(3) img{object-position:50% 20%}
@@ -43,33 +55,37 @@ h1{font-size:clamp(44px,6.2vw,88px);line-height:.95}
 
 /* Groups */
 main{padding-top:72px}
-h2{font-size:24px;font-weight:700;line-height:1.2;padding-bottom:16px;border-bottom:3px solid}
+h2{font-size:24px;font-weight:700;line-height:1.2;padding-bottom:18px}
 
 /* One layout for every game */
-.game{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px var(--gap);padding:40px 0 104px}
-.game+.game{border-top:1px solid var(--line)}
-.game h3{grid-column:1/-1;font-size:clamp(34px,4.4vw,60px);line-height:1}
-.about{grid-column:1/8}
+.game{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px var(--gap);padding:52px 0 104px;position:relative;isolation:isolate}
+/* the colour runs edge to edge and ends halfway down the large screenshot */
+.game::before{content:"";z-index:-1;grid-area:1/1/3/-1;margin:-52px calc(50% - 50vw) calc(-1*min(27vw,370px));background:var(--c)}
+.game>*{color:var(--on)}
+.game h3{grid-area:1/1/2/-1;font-size:clamp(34px,4.4vw,60px);line-height:1}
+.about{grid-area:2/1/3/8}
 .about p{max-width:62ch;text-wrap:pretty}
-.game dl{grid-column:9/-1;font-size:16px}
+.game dl{grid-area:2/9/3/-1;font-size:16px}
 dl div{display:grid;grid-template-columns:6em 1fr;gap:12px;padding:0 0 10px}
-dt{color:var(--soft)}
-.play,.wait{display:inline-flex;align-items:center;min-height:52px;margin-top:24px!important;padding:0 24px;font-weight:700}
-.play{background:var(--accent);text-decoration:none;transition:background .2s,color .2s}
-.play:hover{background:var(--ink);color:#fff}
-.wait{border:1px solid var(--ink)}
-.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:12px}
+dt{font-weight:700}
+.play,.wait{display:inline-flex;gap:12px;align-items:center;min-height:52px;margin-top:24px!important;padding:0 24px;font-weight:700}
+.play{background:var(--btn);color:var(--btnt);text-decoration:none}
+.play svg{width:12px;fill:currentColor;transition:transform .4s var(--out)}
+.play:hover svg{transform:translateX(5px) scale(1.25)}
+.wait{border:2px solid}
+.shots{grid-area:3/1/4/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:12px}
 .shots figure:first-child{grid-column:1/-1}
-.shot{display:block;width:100%;cursor:zoom-in}
+.shot{display:block;width:100%;cursor:zoom-in;overflow:hidden}
+.shot img{transition:transform .9s var(--out)}.shot:hover img{transform:scale(1.04)}
 .shot img{aspect-ratio:16/9;object-fit:cover}
 figcaption{padding-top:8px;font-size:16px;color:var(--soft)}
 
 .smalls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap);padding:40px 0 104px}
-.small{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-items:start}
+.small{background:var(--c);color:var(--on);padding:28px 24px 0;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-items:start}
 .small h3{font-size:26px;line-height:1.1;letter-spacing:-.02em;padding-bottom:12px}
-.lang{color:var(--soft);font-size:16px;padding-top:10px}
+.lang{font-weight:700;font-size:16px;padding-top:10px}
 .small .play{justify-self:start;margin-top:18px!important}
-.small figure{margin-top:28px}
+.small figure{margin:28px -24px 0}.small figcaption{color:inherit;padding:10px 24px 18px}
 
 footer{display:flex;justify-content:space-between;padding-block:28px 40px;border-top:1px solid var(--line)}
 
@@ -84,7 +100,8 @@ dialog :focus-visible{outline-color:#fff}
 
 @media (max-width:1080px){
   .bar div{overflow-x:auto;scrollbar-width:none}
-  .about,.game dl{grid-column:1/-1}
+  .about{grid-column:1/-1}.game dl{grid-area:3/1/4/-1}.shots{grid-row:4}
+  .game::before{grid-row:1/4}
   .heads{grid-template:1fr 1fr/1fr 1fr}
   h1{white-space:nowrap}
   .open{grid-template-columns:minmax(0,1fr) minmax(0,16em)}
@@ -99,10 +116,26 @@ dialog :focus-visible{outline-color:#fff}
   .heads a{gap:5px}
   .cue{padding:4px 0 14px}
   main{padding-top:48px}
-  .game{gap:20px;padding:30px 0 64px}
+  .game{gap:20px;padding:32px 0 64px}.game::before{margin-top:-32px}
   .shots,.smalls{grid-template-columns:minmax(0,1fr)}
   .smalls{padding:30px 0 40px}
-  .small{display:block;padding-bottom:52px}
+  .smalls{row-gap:18px}.small{display:block;margin-inline:-18px;padding-inline:18px}.small figure{margin-inline:-18px}.small figcaption{padding-inline:18px}
   .bar p{flex-basis:100%}
+}
+
+/* Motion: the first screen builds up once, screenshots open as they scroll in */
+@media (prefers-reduced-motion:no-preference){
+  .heads b{animation:rise 1s var(--out) backwards}
+  .heads a:nth-child(2) b{animation-delay:.09s}.heads a:nth-child(3) b{animation-delay:.18s}.heads a:nth-child(4) b{animation-delay:.27s}
+  @keyframes rise{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+  .cue svg{animation:nudge 2.4s ease-in-out 1.6s infinite}
+  @keyframes nudge{0%,60%,100%{transform:none}30%{transform:translateY(6px)}}
+  @supports (animation-timeline:view()){
+    .game .shot{animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+    .shots figure:nth-child(3) .shot{animation-range:entry 12% entry 87%}
+    .shots figure:nth-child(4) .shot{animation-range:entry 24% entry 99%}
+    .shots figure:first-child .shot{animation-range:entry 0% entry 60%}
+    @keyframes unfold{from{clip-path:inset(0 0 45% 0);transform:translateY(48px)}to{clip-path:inset(0);transform:none}}
+  }
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

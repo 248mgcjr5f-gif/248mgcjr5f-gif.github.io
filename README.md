@@ -6,7 +6,7 @@ A plain website without a build step: `index.html`, `style.css`, `site.js`, `img
 
 ## Adding a game
 
-Copy a `<section class="game">` in `index.html` and give it its own `id`. Every main game has the same parts in the same order: name, text and play link, three facts, one large screenshot, three small ones. Smaller games use `<section class="small">` with one screenshot. Add the `id` to the bar at the top. Use `<p class="wait">` instead of the play link for a game that can't be played yet. Images go in `img/` as `.webp`, 16:9.
+Copy a `<section class="game">` in `index.html` and give it its own `id`. Every main game has the same parts in the same order: name, text and play link, three facts, one large screenshot, three small ones. Smaller games use `<section class="small">` with one screenshot. Add the `id` to the bar at the top, and give the game its colour in `style.css` (the `.c-...` lines). Use `<p class="wait">` instead of the play link for a game that can't be played yet. Images go in `img/` as `.webp`, 16:9.
 
 ## Copies of the games
 
