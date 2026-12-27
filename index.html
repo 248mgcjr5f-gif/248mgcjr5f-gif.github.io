@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Anthony's games</title>
-<meta name="claude:search" content="Een onepager met drie zelfgemaakte browsergames: Coast Racer, FjordKrim en Bunkered. Bovenaan staat een keuzescherm met drie schuine panelen, zoals in een speelhal; een klik start het spel. Daaronder krijgt elk spel een eigen wereld met screenshots, uitleg en een speelknop. Ook te noemen: gameportfolio, arcade, launcher.">
-<meta name="description" content="Coast Racer, FjordKrim en Bunkered: drie zelfgemaakte games die je meteen in je browser speelt.">
+<meta name="claude:search" content="A one-page site with three homemade browser games: Coast Racer, FjordKrim and Bunkered. It opens on three slanted panels, like an arcade character select, that lead down to each game. Every game has its own world with screenshots, a short description and a play button. Also known as a game portfolio or launcher.">
+<meta name="description" content="Coast Racer, FjordKrim and Bunkered: three homemade games you can play right in your browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Anthony's games">
-<meta property="og:description" content="Drie zelfgemaakte games die je meteen in je browser speelt.">
+<meta property="og:description" content="Three homemade games you can play right in your browser.">
 <meta property="og:image" content="https://248mgcjr5f-gif.github.io/img/coast-2.webp">
 <meta property="og:url" content="https://248mgcjr5f-gif.github.io/">
 <meta name="theme-color" content="#0f0b14">
@@ -25,7 +25,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 h1,h2,p{margin:0}
 
-/* logo's in de letters van elk spel */
+/* logos in each game's own lettering */
 .logo{line-height:.86;font-weight:400}
 .logo b,.logo i{display:block;font-weight:inherit}
 .l-coast b{font:italic 800 1em/.8 "Barlow Condensed","Arial Narrow",sans-serif;background:linear-gradient(#fff 10%,#ffe9a8 44%,#ff8a4a 52%,#ff4f6d 86%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .12em .05em 0;width:fit-content}
@@ -34,12 +34,12 @@ h1,h2,p{margin:0}
 .l-fjord i{font-style:normal;color:#ffc933}
 .l-bunker{font-family:Caprasimo,Georgia,serif;color:#ffe3b0;font-size:.92em;line-height:1;text-shadow:0 .04em .16em #000a}
 
-/* keuzescherm */
-.select{min-height:100svh;display:flex;flex-direction:column}
+/* opening screen */
+.select{min-height:88svh;display:flex;flex-direction:column}
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;padding:26px var(--gut) 20px}
 h1{font:400 clamp(32px,5vw,52px)/1.05 "Dela Gothic One",Impact,sans-serif}
 .top p{max-width:34ch;font-size:18px;line-height:1.4}
-.stage{flex:1;display:flex;min-height:520px;--k:clamp(36px,5vw,84px);overflow:hidden}
+.stage{flex:1;display:flex;min-height:440px;--k:clamp(36px,5vw,84px);overflow:hidden}
 .pane{position:relative;flex:1 1 0;overflow:hidden;text-decoration:none;margin-left:calc(10px - var(--k));clip-path:polygon(var(--k) 0,100% 0,calc(100% - var(--k)) 100%,0 100%);transition:flex-grow .45s cubic-bezier(.2,.8,.2,1);background:var(--c)}
 .pane:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--k)) 100%,0 100%)}
 .pane:last-child{clip-path:polygon(var(--k) 0,100% 0,100% 100%,0 100%)}
@@ -51,13 +51,14 @@ h1{font:400 clamp(32px,5vw,52px)/1.05 "Dela Gothic One",Impact,sans-serif}
 .pane.on{flex-grow:1.55}.pane.on img{transform:scale(1.05)}
 .go{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px 0 22px;font-weight:800;font-size:19px;text-decoration:none;color:var(--bt);background:var(--b);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .15s}
 .go::before{content:"";width:13px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-.pane.on .go,.go:hover{transform:translateX(6px)}
-.pane:focus-visible{outline:0}.pane:focus-visible .go{outline:3px solid #fff;outline-offset:-6px}
-.keys{padding:14px var(--gut) 16px;font-size:16px;text-align:center}
-kbd{font:700 15px/1 Figtree,sans-serif;display:inline-block;padding:6px 9px;margin:0 2px;border-radius:6px;background:#fff3df;color:#0f0b14;box-shadow:0 3px 0 #b5a690}
-@media(hover:none){.keys{display:none}}
+.go:hover{transform:translateX(6px)}
+.pane:focus-visible{outline:0}.pane:focus-visible .more{outline:3px solid #fff;outline-offset:6px}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:19px;color:var(--b)}
+.more svg,.cue svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pane.on .more svg,.cue svg{animation:hop 1.5s ease-in-out infinite}@keyframes hop{50%{transform:translateY(6px)}}
+.cue{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:12px var(--gut) 16px;font-weight:800;font-size:20px;text-decoration:none;background:#150d42}
 
-/* werelden */
+/* worlds */
 .world{position:relative;background:var(--bg);padding:clamp(56px,8vw,120px) var(--gut) clamp(90px,13vw,190px)}
 .in{max-width:1240px;margin:auto;position:relative;z-index:1}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 56px;align-items:end;margin-bottom:34px}
@@ -66,14 +67,15 @@ kbd{font:700 15px/1 Figtree,sans-serif;display:inline-block;padding:6px 9px;marg
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.act span{font-size:16px;max-width:36ch;line-height:1.35}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .shots button{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;aspect-ratio:16/9;border-radius:4px}
-.shots button:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.big{grid-column:1/-1;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:4px;display:block}
+.big .go{position:absolute;left:50%;top:50%;translate:-50% -50%;min-height:68px;font-size:24px;padding:0 34px 0 30px;white-space:nowrap;box-shadow:0 10px 30px #0008}.big:hover .go{transform:scale(1.06)}
 .shots img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.shots button:hover img{transform:scale(1.03)}
+.shots button:hover img,.big:hover img{transform:scale(1.03)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin:30px 0 0}
 .facts dt{font:400 clamp(24px,2.6vw,34px)/1.1 var(--f);color:var(--b);font-style:var(--fs,normal);font-weight:var(--fw,400)}
 .facts dd{margin:6px 0 0;max-width:38ch}
 .edge{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(60px,10vw,150px);display:block}
-#coast-racer{--bg:linear-gradient(#150d42,#4a1f74 40%,#8a2f7c 80%,#ff7a5e)}
+#coast-racer{padding-top:clamp(24px,3.5vw,48px);--bg:linear-gradient(#150d42,#4a1f74 40%,#8a2f7c 80%,#ff7a5e)}
 #fjordkrim{--bg:linear-gradient(#0b1c2a,#12395a 62%,#1d5876)}
 #bunkered{--bg:linear-gradient(#2a1710,#140c08 40%,#0d0a08);padding-bottom:clamp(56px,8vw,110px)}
 
@@ -97,72 +99,72 @@ dialog p{text-align:center;padding:12px 0}
  .pane.on{flex-grow:1}
  .pane::after{background:linear-gradient(90deg,var(--c),transparent 78%)}
  .pane div{left:16px;right:16px;bottom:44px;gap:10px}.pane .line{display:none}
- .pane .logo{font-size:52px}.pane .l-bunker{font-size:46px}.go{min-height:46px;font-size:17px}
- .top{padding-block:20px 16px}.keys{display:none}
+ .pane .logo{font-size:52px}.pane .l-bunker{font-size:46px}
+ .top{padding-block:20px 16px}
  .head{grid-template-columns:minmax(0,1fr)}
  .facts{grid-template-columns:minmax(0,1fr)}
  .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .shots button:first-child{aspect-ratio:16/9}.shots button:last-child{grid-column:1/-1}
+ .big .go{min-height:54px;font-size:18px;padding:0 24px 0 20px}.shots button:last-child{grid-column:1/-1}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="select">
-  <div class="top"><h1>Anthony’s games</h1><p>Drie zelfgemaakte werelden. Kies er een en speel meteen in je browser.</p></div>
-  <nav class="stage" id="stage" aria-label="Kies een game"></nav>
-  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> kiezen, <kbd>Enter</kbd> spelen</p>
+  <div class="top"><h1>Anthony’s games</h1><p>Three homemade worlds, all playable in your browser. Which one are you visiting first?</p></div>
+  <nav class="stage" id="stage" aria-label="Games"></nav>
+  <a class="cue" href="#coast-racer">Scroll down and step inside<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></a>
 </header>
 <main id="worlds"></main>
-<footer><div><p>Gemaakt door Anthony. De screenshots komen uit de games zelf.</p><a href="https://github.com/248mgcjr5f-gif">Meer op GitHub</a></div></footer>
-<dialog id="box" aria-label="Screenshot"><img id="boxImg" alt=""><p id="boxTxt"></p><div class="ctl"><button type="button" id="prev">Vorige</button><button type="button" id="shut">Sluiten</button><button type="button" id="next">Volgende</button></div></dialog>
+<footer><div><p>Made by Anthony. All screenshots come from the games themselves.</p><a href="https://github.com/248mgcjr5f-gif">More on GitHub</a></div></footer>
+<dialog id="box" aria-label="Screenshot"><img id="boxImg" alt=""><p id="boxTxt"></p><div class="ctl"><button type="button" id="prev">Previous</button><button type="button" id="shut">Close</button><button type="button" id="next">Next</button></div></dialog>
 <script>
 {
-/* Nieuw spel toevoegen: zet een blok bij in deze lijst en de afbeeldingen in img/. */
+/* To add a game: add a block to this list and put its images in img/. */
 const GAMES = [
   { id: 'coast-racer', name: 'Coast Racer', logo: '<span class="logo l-coast"><b>COAST</b><i>Racer</i></span>',
     url: 'https://248mgcjr5f-gif.github.io/CoastRacer/',
     hero: 'hero-coast', pos: '50% 60%', c: '#3a1550', b: '#ffd23f', bt: '#1a1230', f: "'Barlow Condensed',sans-serif", extra: '--fs:italic;--fw:800',
-    line: 'Racen langs de kust, met de klok op je hielen.',
-    text: 'Een arcaderacer in de geest van de strandracers uit de jaren 80. Je rijdt met open dak door negen landschappen, kiest bij elke splitsing je eigen route en probeert vijf rivalen en de klok voor te blijven.',
-    note: 'Toetsenbord, gamepad of je duim op het scherm.',
-    shots: [['coast-1', 'Vol gas langs de Riviera'], ['coast-2', 'Neonstad bij nacht'], ['coast-3', 'Vonken tegen de vangrail in de Alpen'], ['coast-4', 'Tussen de bloesems']],
-    facts: [['Vijf etappes', 'Bij elke splitsing kies je zelf waar de rit heen gaat.'], ['Lifters', 'Pik ze op voor extra tijd en een eigen voordeel.'], ['Topscores', 'De beste tien ritten, voor iedereen te zien.']],
+    line: 'Top down, foot down, clock ticking.',
+    text: 'An arcade racer in the spirit of the beach racers of the 80s. Drive an open roadster through nine landscapes, pick your own route at every fork, and stay ahead of five rivals and the clock.',
+    note: 'Keyboard, gamepad or your thumb on the screen. In Dutch.',
+    shots: [['coast-1', 'Flat out along the Riviera'], ['coast-2', 'Neon city by night'], ['coast-3', 'Sparks off the guard rail in the Alps'], ['coast-4', 'Through the blossoms']],
+    facts: [['Five stages', 'Every fork lets you decide where the trip goes next.'], ['Hitchhikers', 'Pick them up for extra time and a perk of their own.'], ['High scores', 'The ten best runs, there for everyone to see.']],
     edge: '<path fill="#0b1c2a" d="M0 150V96l90-44 60 30 110-72 84 62 70-30 96 58 120-90 92 66 66-28 104 54 118-84 84 60 90-40 116 54V150z"/>' },
   { id: 'fjordkrim', name: 'FjordKrim', logo: '<span class="logo l-fjord"><b>FJORD</b><i>KRIM</i></span>',
     url: 'https://claude.ai/artifact/XKnJ9oiPWvNjFogQRD9k7W',
     hero: 'hero-fjord', pos: '58% 50%', c: '#0b1c3a', b: '#ffc933', bt: '#111', f: 'Bungee,sans-serif',
-    line: 'Een kruimeldief in een land vol fjorden, brunost en tolpoorten.',
-    text: 'Een openwereldgame van bovenaf, in een Noorwegen met een flinke knipoog. Je bent Odd-Geir, drie maanden achter met de huur. Pik een auto, neem klussen aan via de rode telefooncel en blijf de politie voor.',
-    note: 'Op computer en telefoon. Engels, Nederlands en Noors.',
-    shots: [['fjord-1', 'Met 198 door Bryggen'], ['fjord-2', 'De openingsfilm in 3D'], ['fjord-3', 'Van het besneeuwde Dovrefjell de stad in'], ['fjord-4', 'De politie is je kwijt']],
-    facts: [['48 missies', 'Voor maffiabazen, een skiclub en een meubelgigant.'], ['Auto en boot', 'Dag en nacht, regen en een wintermodus.'], ['3D-films', 'Getekende tussenfilmpjes met een eigen soundtrack.']],
+    line: 'A petty thief in a land of fjords, brunost and road tolls.',
+    text: 'A top-down open-world crime game in a tongue-in-cheek Norway. You are Odd-Geir, three months behind on the rent. Borrow a car, take jobs from the red phone booth and keep ahead of the police.',
+    note: 'On computer and phone. In English, Dutch and Norwegian.',
+    shots: [['fjord-1', 'Doing 198 through Bryggen'], ['fjord-2', 'The opening film in 3D'], ['fjord-3', 'Down from snowy Dovrefjell into the city'], ['fjord-4', 'The police have lost you']],
+    facts: [['48 missions', 'For mafia bosses, a ski club and a furniture giant.'], ['Cars and boats', 'Day and night, rain and a winter mode.'], ['3D films', 'Cel-shaded cutscenes with their own soundtrack.']],
     edge: '<path fill="#3a2219" d="M0 150V92h120l8-14h70l6 14h96V40h8v52h60l20-10 40 10h90V66h54v26h130l14-62 4 0 14 62h150V74h36v-22h40v40h110l26-14 40 14H1300V150z"/><path fill="#2a1710" d="M0 150v-38l200-6 220 10 260-12 240 10 280-8 100 5V150z"/>' },
   { id: 'bunkered', name: 'Bunkered', logo: '<span class="logo l-bunker">Bunkered</span>',
     url: 'https://248mgcjr5f-gif.github.io/Bunkered/',
     hero: 'hero-bunker', pos: '50% 62%', c: '#140c08', b: '#f0a63c', bt: '#1a0f08', f: 'Caprasimo,serif',
-    line: 'Boven is de wereld op. Beneden brandt er licht.',
-    text: 'Een gezellig bouwspel over het einde van de wereld. Graaf kamers uit, zet je bewoners aan het werk en hou de hoop erin. Met een ketel, een bibliotheek en een kat in de luchtkoker.',
-    note: 'Engels en Nederlands. Eerste keer laden is zo\'n 83&nbsp;MB.',
-    shots: [['bunker-1', 'Een volle bunker'], ['bunker-2', 'As boven, haardvuur beneden'], ['bunker-3', 'Drie mensen, één lamp'], ['bunker-4', 'Marmalade heeft de warmste plek gevonden']],
-    facts: [['Bouwen', 'Van generator en waterput tot café en bioscoop.'], ['Bewoners', 'Iedereen krijgt een taak, of een stoel bij de haard.'], ['Buiten', 'Stuur iemand naar boven en hoop dat het goed gaat.']],
+    line: 'Up there, the world is over. Down here, the light is on.',
+    text: 'A cosy building game about the end of the world. Dig out rooms, put your residents to work and keep hope alive. Comes with a boiler, a library and a cat in the air shaft.',
+    note: 'In English and Dutch. The first load is about 83&nbsp;MB.',
+    shots: [['bunker-1', 'A full house underground'], ['bunker-2', 'Ash above, a fire below'], ['bunker-3', 'Three people, one lamp'], ['bunker-4', 'Marmalade has found the warmest spot']],
+    facts: [['Build', 'From generator and water well to café and cinema.'], ['Residents', 'Everyone gets a job, or a chair by the fire.'], ['Outside', 'Send someone up there and hope for the best.']],
     edge: '' }
 ];
 const $ = i => document.getElementById(i), link = 'target="_blank" rel="noopener"';
-$('stage').innerHTML = GAMES.map(g => `<a class="pane" href="${g.url}" ${link} aria-label="Speel ${g.name}" style="--c:${g.c};--b:${g.b};--bt:${g.bt};--pos:${g.pos}"><img src="img/${g.hero}.webp" alt=""><div>${g.logo}<span class="line">${g.line}</span><span class="go">Speel</span></div></a>`).join('');
+$('stage').innerHTML = GAMES.map(g => `<a class="pane" href="#${g.id}" aria-label="Go to ${g.name}" style="--c:${g.c};--b:${g.b};--bt:${g.bt};--pos:${g.pos}"><img src="img/${g.hero}.webp" alt=""><div>${g.logo}<span class="line">${g.line}</span><span class="more">Take a look<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></span></div></a>`).join('');
 $('worlds').innerHTML = GAMES.map((g, n) => `<section class="world" id="${g.id}" aria-label="${g.name}" style="--b:${g.b};--bt:${g.bt};--f:${g.f};${g.extra || ''}"><div class="in">
-  <div class="head"><h2 aria-label="${g.name}">${g.logo}</h2><div><p>${g.text}</p><div class="act"><a class="go" href="${g.url}" ${link} aria-label="Speel ${g.name}">Speel nu</a><span>${g.note}</span></div></div></div>
-  <div class="shots">${g.shots.map((s, i) => `<button type="button" data-g="${n}" data-i="${i}" aria-label="Vergroot: ${s[1]}"><img src="img/${s[0]}.webp" alt="${s[1]}" ${n ? 'loading="lazy"' : ''}></button>`).join('')}</div>
+  <div class="head"><h2 aria-label="${g.name}">${g.logo}</h2><div><p>${g.text}</p><div class="act"><a class="go" href="${g.url}" ${link} aria-label="Play ${g.name}">Play now</a><span>${g.note}</span></div></div></div>
+  <div class="shots"><a class="big" href="${g.url}" ${link} aria-label="Play ${g.name}"><img src="img/${g.shots[0][0]}.webp" alt="${g.shots[0][1]}" ${n ? 'loading="lazy"' : ''}><span class="go">Play ${g.name}</span></a>${g.shots.map((s, i) => !i ? '' : `<button type="button" data-g="${n}" data-i="${i}" aria-label="Enlarge: ${s[1]}"><img src="img/${s[0]}.webp" alt="${s[1]}" ${n ? 'loading="lazy"' : ''}></button>`).join('')}</div>
   <dl class="facts">${g.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl></div>
   ${g.edge ? `<svg class="edge" viewBox="0 0 1300 150" preserveAspectRatio="none" aria-hidden="true">${g.edge}</svg>` : ''}</section>`).join('');
 
-/* keuzescherm */
+/* opening screen */
 const panes = [...document.querySelectorAll('.pane')]; let at = 0;
 const pick = n => { at = (n + panes.length) % panes.length; panes.forEach((p, i) => p.classList.toggle('on', i === at)); };
 panes.forEach((p, i) => { p.addEventListener('pointerenter', () => pick(i)); p.addEventListener('focus', () => pick(i)); });
 pick(0);
 
-/* screenshots groot */
+/* large screenshots */
 const box = $('box'); let g = 0, i = 0;
 const show = (a, b) => { g = a; const s = GAMES[g].shots; i = (b + s.length) % s.length; $('boxImg').src = `img/${s[i][0]}.webp`; $('boxImg').alt = s[i][1]; $('boxTxt').textContent = `${GAMES[g].name}: ${s[i][1]}`; if (!box.open) box.showModal(); };
 $('worlds').addEventListener('click', e => { const b = e.target.closest('.shots button'); if (b) show(+b.dataset.g, +b.dataset.i); });
@@ -173,7 +175,6 @@ addEventListener('keydown', e => {
   if (box.open) { if (d) show(g, i + d); return; }
   if (scrollY > innerHeight * .5) return;
   if (d) { e.preventDefault(); pick(at + d); panes[at].focus({ preventScroll: true }); }
-  else if (e.key === 'Enter' && document.activeElement === document.body) panes[at].click();
 });
 }
 </script>

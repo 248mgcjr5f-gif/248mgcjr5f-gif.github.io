@@ -1,11 +1,9 @@
 # Anthony's games
 
-Onepager met Coast Racer, FjordKrim en Bunkered. Gewone website zonder bouwstap: `index.html` en de map `img/`.
+One-page site with Coast Racer, FjordKrim and Bunkered: https://248mgcjr5f-gif.github.io/
 
-## Een game toevoegen
+A plain website without a build step: `index.html` and the `img/` folder. Every push to `main` goes live by itself.
 
-Zet in `index.html` een blok bij in de lijst `GAMES` (naam, link, kleuren, teksten, screenshots) en leg de afbeeldingen als `.webp` in `img/`. De eerste screenshot is de grote.
+## Adding a game
 
-## Online zetten
-
-Settings > Pages > Deploy from a branch > main, / (root).
+Add a block to the `GAMES` list in `index.html` (name, link, colours, texts, screenshots) and put its images in `img/` as `.webp`. The first screenshot is the large one.
