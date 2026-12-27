@@ -43,9 +43,9 @@ async function start() {
     const bands = [['#16305f', .13], ['#c32a23', .13], ['#e9b13b', .07]]; let y = CH * .16;
     for (const [f, t] of bands) { x.fillStyle = f; x.fillRect(0, y, CW, CH * t); y += CH * (t + .035); }
     x.save(); x.translate(CW / 2, 0); x.scale(-1, 1); x.restore();
-    let size = CH * .74; x.font = `${size}px "Lilita One"`; let tw = x.measureText('The Portfolio').width; if (tw > CW * .8) { size *= CW * .8 / tw; x.font = `${size}px "Lilita One"`; tw = CW * .8; }
+    let size = CH * .7; x.font = `${size}px "Lilita One"`; let tw = x.measureText('The Portfolio').width; if (tw > CW * .8) { size *= CW * .8 / tw; x.font = `${size}px "Lilita One"`; tw = CW * .8; }
     x.fillStyle = '#f3e3bf'; const p = size * .34; x.beginPath(); x.moveTo(CW / 2 - tw / 2 - p * 1.5, 0); x.lineTo(CW / 2 + tw / 2 + p * .7, 0); x.lineTo(CW / 2 + tw / 2 + p * 1.5, CH); x.lineTo(CW / 2 - tw / 2 - p * .7, CH); x.fill();
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; const ty = CH * .53;
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; const ty = CH * .485;
     x.fillStyle = '#16305f'; x.strokeStyle = '#16305f'; x.lineWidth = size * .13; x.strokeText('The Portfolio', CW / 2 + size * .035, ty + size * .045); x.fillText('The Portfolio', CW / 2 + size * .035, ty + size * .045);
     x.fillStyle = '#c32a23'; x.fillText('The Portfolio', CW / 2, ty);
     // the lamp behind it is brightest in the middle
@@ -86,7 +86,7 @@ async function start() {
     // sign: printed sheet behind acrylic, held by two metal strips
     const zm = zs * .96, signed = sign.height > 10, s0 = P(0, sign.top - 4, zm).y, s1 = P(0, sign.bottom, zm).y, art = signed && signArt(xi * 2, s0 - s1);
     if (signed) { const lit = phy({ color: 0x0a0a0a, emissive: 0xffffff, emissiveMap: art, emissiveIntensity: 1.2, roughness: .16, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: .8 }), sheet = add(new T.PlaneGeometry(xi * 2, s0 - s1), lit); sheet.userData.own = true; sheet.position.set(0, (s0 + s1) / 2, zm); }
-    const lip = .075; for (const y of [s0 - lip * .4, s1 + lip * .4]) { const o = add(new T.CylinderGeometry(lip, lip, xi * 2, 6, 1), M.alu); o.rotation.z = Math.PI / 2; o.scale.set(1, 1, .7); o.position.set(0, y, zm + .02); }
+    const lip = Math.min(.075, (s0 - s1) * .07); for (const y of [s0 - lip * .4, s1 + lip * .4]) { const o = add(new T.CylinderGeometry(lip, lip, xi * 2, 6, 1), M.alu); o.rotation.z = Math.PI / 2; o.scale.set(1, 1, .7); o.position.set(0, y, zm + .02); }
 
     // speaker panel with drilled holes, tilted under the sign
     { const y0 = s1, y1 = A[1], h = Math.hypot(y0 - y1, zm - zb), w = xi * 2, k = 1400 / w, [c, x] = paper(1400, Math.max(32, Math.round(h * k))), [bc, bx] = paper(c.width, c.height);

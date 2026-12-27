@@ -23,7 +23,7 @@ function arrive(i) {
   $('start-game').setAttribute('aria-disabled', !!i && !play); $('start-game').setAttribute('aria-label', !i ? 'Show the selected game' : play ? play.textContent : 'Not playable yet');
 
   [i, i + 1, i - 1].forEach(load); weather(d.air); stick.setAttribute('aria-label', !i ? 'Move down the list' : i === N - 1 ? 'Back to the start' : 'Next game');
-  if (!first) { tone(330 + i * 55); history.replaceState(null, '', i ? '#' + g.id : location.pathname + location.search); }
+  if (!first) { tone(330 + i * 55); }
 }
 function place() {
   const y = list.scrollTop, h = list.clientHeight; let best = 0;
@@ -34,7 +34,7 @@ function place() {
   arrive(best);
 }
 let queued = false; list.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; place(); }); } }, { passive: true });
-list.addEventListener('scrollend', () => { goal = at; if (at) mark(at - 1); });
+list.addEventListener('scrollend', () => { goal = at; if (at && used) mark(at - 1); });
 let moved = 0;
 function go(i) { goal = (i + N) % N; moved = performance.now(); if (goal) mark(goal - 1); list.scrollTo({ top: games[goal].offsetTop, behavior: calm ? 'auto' : 'smooth' }); }
 // On the title screen the joystick, the arrows and Back and Next move the cursor in the list.
@@ -98,5 +98,9 @@ let t0 = 0; function draw(n) {
   }
   requestAnimationFrame(draw);
 }
-const jump = () => { const i = games.findIndex(g => '#' + g.id === location.hash); if (i >= 0) { goal = i; list.scrollTo({ top: games[i].offsetTop, behavior: 'instant' }); } };
-jump(); fit(); new ResizeObserver(fit).observe(list); addEventListener('hashchange', jump); if (!calm) requestAnimationFrame(draw);
+// Every visit opens on the list. A link such as /#bunkered only puts the cursor on that game.
+let used = false; for (const e of ['pointerdown', 'wheel', 'keydown', 'touchstart']) addEventListener(e, () => used = true, { capture: true, passive: true, once: true });
+const home = () => { if (!used) { goal = 0; list.scrollTo({ top: 0, behavior: 'instant' }); } };
+const linked = games.findIndex(g => '#' + g.id === location.hash); if (linked > 0) mark(linked - 1); if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+home(); fit(); new ResizeObserver(fit).observe(list); addEventListener('load', home); addEventListener('pageshow', e => { if (e.persisted) used = false; home(); requestAnimationFrame(home); setTimeout(home, 250); }); if (!calm) requestAnimationFrame(draw);

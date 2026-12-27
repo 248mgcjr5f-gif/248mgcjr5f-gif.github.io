@@ -10,14 +10,14 @@
   --side:clamp(18px,6.6vw,118px);--sign:clamp(58px,12.4dvh,132px);--desk:clamp(138px,23dvh,236px);--pad:clamp(18px,3.4vw,54px);
   transition:--body .6s,--one .6s,--two .6s}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow-x:clip}
+html,body{height:100%;margin:0;overflow:hidden}html:not(.js),html:not(.js) body{overflow:auto}
 body{background:color-mix(in srgb,var(--body) 22%,#07080c);color:var(--ink);font:400 17px/1.45 var(--text);-webkit-tap-highlight-color:transparent}
 h1,h2,p,ul{margin:0;padding:0}h1,h2{font-weight:400}ul{list-style:none}
 button,a{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer}
 :focus-visible{outline:4px solid #fff;outline-offset:3px}
 
 #stage{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;opacity:0;transition:opacity .7s}.real #stage{opacity:1}
-.cabinet{position:relative;width:min(100%,176dvh);height:100vh;height:100dvh;margin:auto;overflow:hidden;display:grid;grid-template-rows:var(--sign) 30px minmax(0,1fr) var(--desk);padding:0 var(--side)}
+.cabinet{position:fixed;inset:0 0 auto;width:min(100%,176dvh);height:100vh;height:100dvh;margin:auto;overflow:hidden;display:grid;grid-template-rows:var(--sign) 30px minmax(0,1fr) var(--desk);padding:0 var(--side)}
 html:not(.js) .cabinet,.flat .cabinet{background:linear-gradient(90deg,rgb(0 0 0/.42),transparent calc(var(--side)*.4),rgb(255 255 255/.16) calc(var(--side)*.82),rgb(0 0 0/.3) var(--side),transparent calc(var(--side) + 1px),transparent calc(100% - var(--side) - 1px),rgb(0 0 0/.3) calc(100% - var(--side)),rgb(255 255 255/.16) calc(100% - var(--side)*.82),transparent calc(100% - var(--side)*.4),rgb(0 0 0/.42)),
   repeating-linear-gradient(153deg,var(--body) 0 26vh,var(--one) 26vh 31vh,var(--two) 31vh 38vh,var(--body) 38vh 41vh,var(--one) 41vh 42.4vh,var(--body) 42.4vh 60vh)}
 
@@ -88,7 +88,7 @@ dialog div{display:flex;gap:10px;align-items:center;margin-top:14px}dialog p{fle
 @media(max-width:1000px){.kind{font-size:15px}}
 @media(min-width:701px) and (max-height:700px){body{font-size:16px;line-height:1.35}.kind{font-size:14px}.play{padding:12px 24px 13px;font-size:17px}.shots{grid-template-columns:repeat(4,minmax(0,112px))}.cabinet{grid-template-rows:var(--sign) 24px minmax(0,1fr) var(--desk)}}
 @media(max-width:700px){
-  body{font-size:15.5px;line-height:1.38}.cabinet{grid-template-rows:var(--sign) 26px minmax(0,1fr) var(--desk)}:root{--desk:158px;--sign:clamp(56px,9.6dvh,84px);--side:19px;--pad:15px}
+  body{font-size:15.5px;line-height:1.38}.cabinet{grid-template-rows:var(--sign) 26px minmax(0,1fr) var(--desk)}:root{--desk:158px;--sign:clamp(62px,10.4dvh,92px);--side:19px;--pad:15px}
   .sign h1{font-size:min(calc(var(--sign)*.62),10.6vw)}.game h2{font-size:var(--fm)}
   .deck{gap:7px;padding:8px 12px max(8px,env(safe-area-inset-bottom))}.stick{width:82px;margin-right:0}.push{width:62px}
   
@@ -96,11 +96,13 @@ dialog div{display:flex;gap:10px;align-items:center;margin-top:14px}dialog p{fle
   .title{font-size:min(2.75vw,11.5px)}.game.title h2{font-size:1.5em}.menu a{grid-template-columns:1.7em 2em minmax(0,1fr) auto;min-height:36px}.menu em{display:none}
   .shots.two{grid-template-columns:repeat(2,minmax(0,140px))}#art i{background-image:var(--im,var(--i));background-size:cover;background-position:var(--pm,var(--p,50% 50%))}
   #art div:not(:first-child):after{background:linear-gradient(0deg,rgb(4 6 14/.8),rgb(4 6 14/.62) 60%,rgb(4 6 14/.3))}
-  @media(max-height:720px){body{font-size:14.5px;line-height:1.32}:root{--desk:138px;--sign:54px}.play{padding:11px 20px 12px;font-size:16px;margin-top:9px}.wait{padding:8px 18px;margin-top:9px}.game{padding-block:10px;gap:9px}}
+  @media(max-height:720px){body{font-size:14.5px;line-height:1.32}:root{--desk:134px;--sign:62px}.play{padding:11px 20px 12px;font-size:16px;margin-top:9px}.wait{padding:8px 18px;margin-top:9px}.menu a{min-height:31px}.game{padding-block:10px;gap:9px}}
   dialog div{flex-wrap:wrap}dialog p{order:-1;flex:0 0 100%}dialog button{flex:1}}
 @media(min-width:701px) and (orientation:portrait){#art div:not(:first-child):after{background:linear-gradient(180deg,rgb(4 6 14/.8),rgb(4 6 14/.6) 50%,rgb(4 6 14/.15) 75%)}}
 /* phone on its side: only the screen and the seven buttons */
-@media(max-height:520px) and (min-width:560px){:root{--sign:0px;--desk:74px;--side:44px}.cabinet{width:100%;grid-template-rows:0 0 minmax(0,1fr) var(--desk)}.sign,.speaker{visibility:hidden}.stick{width:52px}.push{width:50px;font-size:11px}.deck{padding:6px 20px 8px}.flat .deck{background:linear-gradient(0deg,var(--two) 0 3px,transparent 3px),var(--deck)}.say{font-size:15px;line-height:1.35}.facts{font-size:15px}.game{padding-block:10px;gap:8px}.game:not(.title) h2{font-size:38px}#games{scroll-snap-type:y proximity}}
+@media(max-height:520px) and (min-width:560px){:root{--sign:36px;--desk:66px;--side:44px}.cabinet{width:100%;grid-template-rows:var(--sign) 0 minmax(0,1fr) var(--desk)}.speaker{visibility:hidden}.shots{grid-template-columns:repeat(4,minmax(0,92px))}.sign{border-width:3px}.stick{width:52px}.push{width:50px;font-size:11px}.deck{padding:6px 20px 8px}.flat .deck{background:linear-gradient(0deg,var(--two) 0 3px,transparent 3px),var(--deck)}.say{font-size:15px;line-height:1.35}.facts{font-size:15px}.game{padding-block:10px;gap:8px}.game:not(.title) h2{font-size:32px}#games{scroll-snap-type:y proximity}}
+/* smallest phones: the name on one line, so the screenshots stay in view */
+@media(max-width:559px) and (max-height:600px){.game:not(.title){padding-block:8px;gap:5px}.game:not(.title) h2{font-size:30px}.shots{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after,:root{transition-duration:.01s!important;animation:none!important}}
 /* without scripting the screen is a plain list with the artwork behind each game */
 html:not(.js) .game{background:linear-gradient(rgb(4 6 14/.62),rgb(4 6 14/.62)),var(--i) var(--p,50% 50%)/cover}
