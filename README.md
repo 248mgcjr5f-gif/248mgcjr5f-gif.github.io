@@ -2,17 +2,18 @@
 
 One page with seven games by Anthony: https://248mgcjr5f-gif.github.io/
 
-The page is an arcade cabinet. Its screen scrolls through the games; the joystick, the Back and Next buttons, the arrow keys and a gamepad do the same. `cabinet/cabinet.js` draws the cabinet in 3D (three.js) around the page elements; devices without 3D get the drawn version from `style.css`. A plain website without a build step: `index.html`, `style.css`, `fonts.css`, `site.js`, `img/` and `fonts/`. Every push to `main` goes live by itself.
+The page is an arcade cabinet. Its screen scrolls through the games; the joystick, the Back and Next buttons, the arrow keys and a gamepad do the same. Start opens the game on screen. `cabinet/cabinet.js` draws the cabinet in 3D (three.js) around the page elements; devices without 3D get the drawn version from `style.css`. A plain website without a build step: `index.html`, `style.css`, `fonts.css`, `site.js`, `img/` and `fonts/`. Every push to `main` goes live by itself.
 
 ## Adding a game
 
 1. Copy a `<section class="game">` in `index.html` and give it its own `id`. In `style`: `--i` is the background picture, `--p` its focus point, `--f` the logo font, `--fs` and `--fm` the logo size on a computer and a phone, `--one` and `--two` the accent colours. `data-body` is the light the screen throws on the cabinet, `data-one` and `data-two` repeat the accents, `data-air` picks the weather (`spark`, `rain`, `ash`, `dust` or `star`).
-2. Use `<p class="wait">` instead of the play button for a game that can't be played yet. Screenshots go in `img/` as `.webp`, 16:9.
+2. Add a line for it to the list on the title screen (`.menu`), in the same order.
+3. Use `<p class="wait">` instead of the play button for a game that can't be played yet. Screenshots go in `img/` as `.webp`, 16:9.
 
 ## Copies of the games
 
 `pip/index.html` is a copy of `ios/TellenMetPip/Web/index.html` from the TellenMetPip repository. `fjordkrim/`, `sandcity/` and `plastic-peloton/` are copies of the playable files from their own repositories. Copy them again after changing a game.
 
-Fonts: Lilita One, Rubik, Racing Sans One, Bangers, Black Ops One, Saira Stencil One, Chango, Bowlby One and Fredoka (SIL Open Font License).
+Fonts: Press Start 2P, Lilita One, Rubik, Racing Sans One, Bangers, Caprasimo, Saira Stencil One, Chango, Bowlby One and Fredoka (SIL Open Font License).
 
 Cabinet: three.js (MIT, see the end of `cabinet/three.js`). HDR photo `colorful_studio` and the materials `leather_red_02` and `black_walnut_veneer_02` are from Poly Haven (CC0).

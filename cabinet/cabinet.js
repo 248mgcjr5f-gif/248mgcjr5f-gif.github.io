@@ -25,6 +25,8 @@ async function start() {
     alu: std({ color: 0x9a9da3, metalness: 1, roughness: .36 }),
     black: phy({ color: 0x08080a, roughness: .5, specularIntensity: .6 }),
     red: phy({ color: 0xb30d12, roughness: .22, clearcoat: 1, clearcoatRoughness: .06, envMapIntensity: 1.1 }),
+    start: phy({ color: 0x060d20, emissive: 0x1d5cff, emissiveIntensity: 0, roughness: .25, clearcoat: 1, clearcoatRoughness: .08 }),
+    blue: phy({ color: 0x0b2a78, roughness: .25, clearcoat: 1, clearcoatRoughness: .08 }),
     cream: phy({ color: 0xd9ceb4, roughness: .28, clearcoat: .8, clearcoatRoughness: .1 }),
   };
   const lamp = new T.SpotLight(0xffe2bd, 900, 0, .62, .8, 2); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.radius = 5; lamp.shadow.bias = -.0004; lamp.shadow.normalBias = .02; scene.add(lamp, lamp.target);
@@ -107,13 +109,13 @@ async function start() {
     stick = new T.Group(); base.add(stick); const L = R * 3.05; part(new T.CylinderGeometry(R * .235, R * .235, L, 28), M.chrome, L / 2, stick); part(lathe([[R * .23, 0], [R * .5, 0], [R * .5, R * .1], [R * .34, R * .24], [R * .23, R * .3]]), M.black, .03, stick); part(new T.SphereGeometry(R, 56, 40), M.red, L + R * .7, stick);
 
     const plate = [], place = p => [(p.x + xi) / (2 * xi), p.clone().sub(r0).dot(slope) / len];
-    for (const [q, m] of [['#prev-game', M.cream], ['#next-game', M.red]]) { const b = $(q).getBoundingClientRect(), p = on(b.left + b.width / 2, b.top + b.height * .4), g = stand(new T.Group(), p), k = R * 1.12;
-      part(dome([[k * .72, 0], [k * .72, k * .2], [k * .78, k * .27], [k * .88, k * .28], [k * 1.02, k * .2], [k * 1.1, 0]]), m, 0, g); caps.push(part(dome([[0, k * .36], [k * .3, k * .37], [k * .52, k * .43], [k * .62, k * .44], [k * .68, k * .38], [k * .69, 0]]), m, 0, g)); caps.at(-1).userData.sink = k * .2; plate.push([$(q).textContent, ...place(p), k]); }
+    for (const [q, m, cap = m] of [['#prev-game', M.cream], ['#next-game', M.red], ['#start-game', M.blue, M.start]]) { const b = $(q).getBoundingClientRect(), p = on(b.left + b.width / 2, b.top + b.height * .4), g = stand(new T.Group(), p), k = R * 1.12;
+      part(dome([[k * .72, 0], [k * .72, k * .2], [k * .78, k * .27], [k * .88, k * .28], [k * 1.02, k * .2], [k * 1.1, 0]]), m, 0, g); caps.push(part(dome([[0, k * .36], [k * .3, k * .37], [k * .52, k * .43], [k * .62, k * .44], [k * .68, k * .38], [k * .69, 0]]), cap, 0, g)); caps.at(-1).userData.sink = k * .2; plate.push([$(q).textContent, ...place(p), k]); }
     for (const x of [-1, 1]) for (const t of [.17, .86]) { const g = stand(new T.Group(), r0.clone().addScaledVector(slope, len * t).setX(x * (xi - .22))), k = Math.min(.085, R * .3); part(new T.SphereGeometry(k, 28, 12, 0, 7, 0, 1.15), M.chrome, -k * .42, g); }
 
     // printing and soft contact shadows on the panel
     { const w = 1800, h = Math.round(w * len / (2 * xi)), [c, x] = paper(w, h), k = w / (2 * xi), blob = (u, v, r, a) => { const g = x.createRadialGradient(u * w, v * h, 0, u * w, v * h, r * k); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.55, `rgba(0,0,0,${a * .8})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); };
-      const inset = [.42 * k, .13, .92]; x.lineWidth = .035 * k; for (const [col, d] of [['#9c1610', 0], ['#cdb988', .07 * k]]) { x.strokeStyle = col; x.beginPath(); x.roundRect(inset[0] + d, h * inset[1] + d, w - 2 * (inset[0] + d), h * (inset[2] - inset[1]) - 2 * d, .16 * k); x.stroke(); }
+      const inset = [Math.min(.42, xi * .1) * k, .13, .92]; x.lineWidth = .035 * k; for (const [col, d] of [['#9c1610', 0], ['#cdb988', .07 * k]]) { x.strokeStyle = col; x.beginPath(); x.roundRect(inset[0] + d, h * inset[1] + d, w - 2 * (inset[0] + d), h * (inset[2] - inset[1]) - 2 * d, .16 * k); x.stroke(); }
       const [ju, jv] = place(foot); blob(ju, jv, R * 2.6, .8); x.textAlign = 'center'; x.fillStyle = '#e8dcbc'; for (const [t, u, v, r] of plate) { blob(u, v, r * 1.75, .8); if (deck.height < 100) continue; x.fillStyle = '#e8dcbc'; x.font = `500 ${Math.max(.17, r * .62) * k}px Rubik`; x.save(); x.translate(u * w, v * h + r * 1.98 * k); x.scale(1, 1.25); x.fillText(t, 0, 0); x.restore(); }
       const g = x.createLinearGradient(0, 0, 0, h * .3); g.addColorStop(0, 'rgba(0,0,0,.75)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
       const m = phy({ specularIntensity: .4, map: asTex(c), transparent: true, roughness: .7, envMapIntensity: .3, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), o = add(new T.PlaneGeometry(2 * xi, len), m, false); o.userData.own = true; o.position.copy(r0).addScaledVector(slope, len / 2).addScaledVector(up, .004); o.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), up); }
@@ -124,12 +126,12 @@ async function start() {
   }
 
   // what site.js asks for: screen light, stick position, pressed buttons
-  const now = { x: 0, y: 0, press: [0, 0], light: new T.Color(0x3a5cc8) }, goal = window.cabinet = { x: 0, y: 0, press: [0, 0], light: '#3a5cc8', draw: () => { if (!busy) { busy = true; last = performance.now(); requestAnimationFrame(frame); } } };
+  const now = { x: 0, y: 0, lit: 1, press: [0, 0, 0], light: new T.Color(0x3a5cc8) }, goal = window.cabinet = { x: 0, y: 0, lit: 1, press: [0, 0, 0], light: '#3a5cc8', draw: () => { if (!busy) { busy = true; last = performance.now(); requestAnimationFrame(frame); } } };
   let busy = false, last = 0; const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, want = new T.Color(), white = new T.Color(1, 1, 1);
   function frame(n) {
     const f = calm ? 1 : 1 - Math.exp(-Math.min(.05, (n - last) / 1000) * 18); last = n; let left = 0; const ease = (o, k, v, s = 1) => { o[k] += (v - o[k]) * f * s; if (Math.abs(v - o[k]) < .002) o[k] = v; left += Math.abs(v - o[k]); };
-    ease(now, 'x', goal.x); ease(now, 'y', goal.y); goal.press.forEach((v, i) => ease(now.press, i, v)); want.set(goal.light).lerp(white, .4); for (const c of 'rgb') ease(now.light, c, want[c], calm ? 1 : .3);
-    stick.rotation.z = -now.x * .32; stick.rotation.x = now.y * .32; caps.forEach((c, i) => c.position.y = -now.press[i] * c.userData.sink); tube.color.copy(now.light); tube.intensity = 3.2 * Math.min(1, .35 + innerWidth / 1600);
+    ease(now, 'x', goal.x); ease(now, 'y', goal.y); ease(now, 'lit', goal.lit, calm ? 1 : .4); goal.press.forEach((v, i) => ease(now.press, i, v)); want.set(goal.light).lerp(white, .4); for (const c of 'rgb') ease(now.light, c, want[c], calm ? 1 : .3);
+    stick.rotation.z = -now.x * .32; stick.rotation.x = now.y * .32; caps.forEach((c, i) => c.position.y = -now.press[i] * c.userData.sink); M.start.emissiveIntensity = now.lit * 1.5; tube.color.copy(now.light); tube.intensity = 3.2 * Math.min(1, .35 + innerWidth / 1600);
     gl.render(scene, cam); if (left > 0) requestAnimationFrame(frame); else busy = false;
   }
   let wait; const refit = () => { build(); goal.draw(); }; build(); dispatchEvent(new Event('cabinetready')); now.light.set(goal.light).lerp(white, .4); goal.draw();

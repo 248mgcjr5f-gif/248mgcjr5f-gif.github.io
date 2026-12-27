@@ -1,4 +1,11 @@
 @font-face {
+  font-family: "Press Start 2P";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/press-start-2p-400-latin.woff2") format("woff2");
+}
+@font-face {
   font-family: "Lilita One";
   font-style: normal;
   font-weight: 400;
@@ -20,11 +27,11 @@
   src: url("fonts/bangers-400-latin.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Black Ops One";
+  font-family: "Caprasimo";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("fonts/black-ops-one-400-latin.woff2") format("woff2");
+  src: url("fonts/caprasimo-400-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Saira Stencil One";

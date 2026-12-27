@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://248mgcjr5f-gif.github.io/">
 <meta name="theme-color" content="#2148c7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232148c7'/%3E%3Cpath d='M14 14h4v10h-4z' fill='%23ffe9c2'/%3E%3Cellipse cx='16' cy='25' rx='10' ry='4' fill='%2312141c'/%3E%3Ccircle cx='16' cy='10' r='7' fill='%23f0433a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/press-start-2p-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lilita-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
@@ -23,10 +24,19 @@
   <div class="bezel"><div class="glass">
     <div id="art" aria-hidden="true"></div><canvas id="air" aria-hidden="true"></canvas>
     <main id="games" tabindex="0" aria-label="Games">
-      <section class="game title" id="top" data-body="#2148c7" data-one="#ffe9c2" data-two="#f0433a" data-air="spark" style="--i:url(img/coast-2.webp);--p:50% 24%;--z:112% auto;--pm:50% 30%">
-        <p class="big">Seven games made by Anthony</p>
-        <p>Scroll, or use the joystick.</p>
-        <a class="play" href="#coast-racer">See the games</a>
+      <section class="game title" id="top" data-body="#3a5cc8" data-one="#ffe25a" data-two="#e8365a" data-air="spark">
+        <h2>Select a game</h2>
+        <ol class="menu">
+          <li class="m"><a href="#coast-racer"><b>1</b><span>Coast Racer</span><i>Racing</i><em>Main game</em></a></li>
+          <li class="m"><a href="#fjordkrim"><b>2</b><span>FjordKrim</span><i>Crime</i><em>Main game</em></a></li>
+          <li class="m"><a href="#bunkered"><b>3</b><span>Bunkered</span><i>Building</i><em>Main game</em></a></li>
+          <li class="d"><a href="#ironshore"><b>4</b><span>Ironshore</span><i>Strategy</i><em>In development</em></a></li>
+          <li class="s"><a href="#sand-city"><b>5</b><span>Sand City</span><i>Defence</i><em>Smaller game</em></a></li>
+          <li class="s"><a href="#plastic-peloton"><b>6</b><span>Plastic Peloton</span><i>Tactics</i><em>Smaller game</em></a></li>
+          <li class="s"><a href="#pip"><b>7</b><span>Tellen met Pip</span><i>Counting</i><em>Smaller game</em></a></li>
+        </ol>
+        <p>Seven games made by Anthony</p>
+        <p class="blink">Press Start</p>
       </section>
       <section class="game" id="coast-racer" data-body="#0b8a9e" data-one="#ffe25a" data-two="#e8365a" data-air="spark" style="--i:url(img/hero-coast.webp);--p:0% 56%;--z:132% auto;--pm:50% 60%;--f:'Racing Sans One';--fs:min(7.6vw,13dvh);--fm:13vw;--one:#ffe25a;--two:#e8365a;--on:#fff">
         <div>
@@ -48,15 +58,15 @@
         </div>
         <div class="shots"><button type="button" aria-label="Enlarge: Doing 143 past the football pitch"><img src="img/fjord-5.webp" width="1440" height="810" loading="lazy" alt="Doing 143 past the football pitch"></button><button type="button" aria-label="Enlarge: The opening film in 3D"><img src="img/fjord-2.webp" width="1020" height="574" loading="lazy" alt="The opening film in 3D"></button><button type="button" aria-label="Enlarge: Down from snowy Dovrefjell"><img src="img/fjord-3.webp" width="1440" height="810" loading="lazy" alt="Down from snowy Dovrefjell"></button><button type="button" aria-label="Enlarge: The police have lost you"><img src="img/fjord-4.webp" width="1440" height="810" loading="lazy" alt="The police have lost you"></button></div>
       </section>
-      <section class="game" id="bunkered" data-body="#8f2f1e" data-one="#ffd27a" data-two="#ffb52e" data-air="ash" style="--i:url(img/hero-bunker.webp);--p:50% 45%;--f:'Black Ops One';--fs:min(7.4vw,13dvh);--fm:13.2vw;--one:#ffd27a;--two:#ffb52e;--on:#2a1206">
+      <section class="game" id="bunkered" data-body="#8f2f1e" data-one="#ffd27a" data-two="#ffb52e" data-air="ash" style="--i:url(img/bg-bunker.webp);--im:url(img/bunker-7.webp);--p:100% 20%;--pm:68% 50%;--f:'Caprasimo';--fs:min(7.4vw,13dvh);--fm:13.2vw;--one:#ffd27a;--two:#ffb52e;--on:#2a1206">
         <div>
           <p class="kind">Main game</p>
           <h2>Bunkered</h2>
-          <p class="say">A cosy building game about the end of the world. Dig out rooms under the ash, give everyone a job, or a chair by the fire.</p>
-          <p class="facts">Building game. English and Dutch. 83 MB on first load.</p>
+          <p class="say">A cosy building game about the end of the world. Dig out rooms, give everyone a job, and keep the hatch shut.</p>
+          <p class="facts">Building game. English and Dutch. About 70 MB on first load.</p>
           <a class="play" href="https://248mgcjr5f-gif.github.io/Bunkered/" target="_blank" rel="noopener">Play Bunkered</a>
         </div>
-        <div class="shots"><button type="button" aria-label="Enlarge: Day 14, with a full house"><img src="img/bunker-1.webp" width="1440" height="810" loading="lazy" alt="Day 14, with a full house"></button><button type="button" aria-label="Enlarge: Ash above, a fire below"><img src="img/bunker-2.webp" width="1100" height="619" loading="lazy" alt="Ash above, a fire below"></button><button type="button" aria-label="Enlarge: Day one: three people, one lamp"><img src="img/bunker-3.webp" width="1280" height="720" loading="lazy" alt="Day one: three people, one lamp"></button><button type="button" aria-label="Enlarge: Marmalade the cat moves in"><img src="img/bunker-4.webp" width="1440" height="810" loading="lazy" alt="Marmalade the cat moves in"></button></div>
+        <div class="shots"><button type="button" aria-label="Enlarge: Day 14, with a full house"><img src="img/bunker-5.webp" width="1440" height="810" loading="lazy" alt="Day 14, with a full house"></button><button type="button" aria-label="Enlarge: The story starts as a comic"><img src="img/bunker-6.webp" width="1440" height="810" loading="lazy" alt="The story starts as a comic"></button><button type="button" aria-label="Enlarge: Living room above, library below"><img src="img/bunker-7.webp" width="1440" height="810" loading="lazy" alt="Living room above, library below"></button><button type="button" aria-label="Enlarge: Ten residents and a cat"><img src="img/bunker-8.webp" width="1440" height="810" loading="lazy" alt="Ten residents and a cat"></button></div>
       </section>
       <section class="game" id="ironshore" data-body="#4b563c" data-one="#e3d6a8" data-two="#c5382b" data-air="ash" style="--i:url(img/bg-iron.webp);--p:50% 62%;--f:'Saira Stencil One';--fs:min(8vw,14dvh);--fm:15vw;--one:#e3d6a8;--two:#c5382b;--on:#fff">
         <div>
@@ -104,6 +114,7 @@
     <button class="stick" type="button" aria-label="Next game"><span></span></button>
     <button class="push" id="prev-game" type="button">Back</button>
     <button class="push" id="next-game" type="button">Next</button>
+    <button class="push" id="start-game" type="button">Start</button>
   </nav>
 </div>
 <dialog id="box" aria-label="Screenshot"><img id="big" alt=""><div><button type="button" id="prev">Previous</button><p id="cap"></p><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div></dialog>

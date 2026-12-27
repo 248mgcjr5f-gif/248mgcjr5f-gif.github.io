@@ -1,11 +1,11 @@
-// The cabinet: scrolling moves through the games, the joystick and the two buttons do the same.
+// The cabinet: scrolling moves through the games, on a game the joystick and the Back and Next buttons do the same, on the title screen they move the cursor. Start launches the game on screen.
 const $ = i => document.getElementById(i), root = document.documentElement.style, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const list = $('games'), games = [...list.children], stick = document.querySelector('.stick');
 const N = games.length; let at = -1, goal = 0;
 
 // Artwork sits behind the text and moves slower than it.
 $('art').innerHTML = games.map(g => `<div><i style="${['--p', '--pm', '--z'].map(v => g.style.getPropertyValue(v) && `${v}:${g.style.getPropertyValue(v)}`).filter(Boolean).join(';')}"></i></div>`).join('');
-const art = [...$('art').children], load = i => { const g = games[i]; if (g) art[i].firstChild.style.setProperty('--i', g.style.getPropertyValue('--i')); };
+const art = [...$('art').children], load = i => { const g = games[i]; if (g) for (const v of ['--i', '--im']) if (g.style.getPropertyValue(v)) art[i].firstChild.style.setProperty(v, g.style.getPropertyValue(v)); };
 
 // Sound is off until someone turns it on.
 let ac, on = false;
@@ -19,8 +19,10 @@ addEventListener('cabinetready', () => deck({}));
 function arrive(i) {
   if (i === at) return; const first = at < 0; at = i; const g = games[i], d = g.dataset;
   root.setProperty('--body', d.body); root.setProperty('--one', d.one); root.setProperty('--two', d.two);
-  document.body.dataset.game = g.id; deck({ light: d.light || d.body });
-  [i, i + 1, i - 1].forEach(load); weather(d.air); stick.setAttribute('aria-label', i === N - 1 ? 'Back to the start' : 'Next game');
+  document.body.dataset.game = g.id; const play = g.querySelector('.play'); deck({ light: d.light || d.body, lit: play || !i ? 1 : 0 });
+  $('start-game').setAttribute('aria-disabled', !!i && !play); $('start-game').setAttribute('aria-label', !i ? 'Show the selected game' : play ? play.textContent : 'Not playable yet');
+
+  [i, i + 1, i - 1].forEach(load); weather(d.air); stick.setAttribute('aria-label', !i ? 'Move down the list' : i === N - 1 ? 'Back to the start' : 'Next game');
   if (!first) { tone(330 + i * 55); history.replaceState(null, '', i ? '#' + g.id : location.pathname + location.search); }
 }
 function place() {
@@ -32,13 +34,21 @@ function place() {
   arrive(best);
 }
 let queued = false; list.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; place(); }); } }, { passive: true });
-list.addEventListener('scrollend', () => goal = at);
+list.addEventListener('scrollend', () => { goal = at; if (at) mark(at - 1); });
 let moved = 0;
-function go(i) { goal = (i + N) % N; moved = performance.now(); list.scrollTo({ top: games[goal].offsetTop, behavior: calm ? 'auto' : 'smooth' }); }
+function go(i) { goal = (i + N) % N; moved = performance.now(); if (goal) mark(goal - 1); list.scrollTo({ top: games[goal].offsetTop, behavior: calm ? 'auto' : 'smooth' }); }
+// On the title screen the joystick, the arrows and Back and Next move the cursor in the list.
+const menu = [...document.querySelectorAll('.menu a')]; let sel = 0;
+function mark(i) { sel = (i + menu.length) % menu.length; menu.forEach((a, k) => a.classList.toggle('on', k === sel)); }
+menu.forEach((a, k) => { a.addEventListener('pointerenter', e => e.pointerType === 'mouse' && mark(k)); a.addEventListener('focus', () => mark(k)); }); mark(0);
+const move = d => { if (at || performance.now() - moved < 500 && goal) return step(d); lean(0, d); mark(sel + d); tone(d > 0 ? 440 : 494, 0, .06); };
 const step = d => { const from = performance.now() - moved < 700 ? goal : at; if (d < 0 && from === 0) return; lean(0, d); go(from + d); };
 
-// The two push buttons
-['prev-game', 'next-game'].forEach((id, k) => { const b = $(id), press = v => deck({ press: k ? [0, v] : [v, 0] }); b.onclick = () => { tone(520); step(k ? 1 : -1); }; b.addEventListener('pointerdown', () => press(1)); for (const e of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(e, () => press(0)); });
+// Start presses the play button of the game on screen; on the title screen it goes to the selected game.
+function start() { if (!at) { tone(660); tone(990, .08); return go(sel + 1); } const p = games[at].querySelector('.play'); if (!p) return tone(140, 0, .2); tone(660); tone(880, .08); tone(1320, .16); p.click(); }
+
+// The push buttons
+['prev-game', 'next-game', 'start-game'].forEach((id, k) => { const b = $(id), press = v => deck({ press: [0, 1, 2].map(n => n === k ? v : 0) }); b.onclick = () => { if (k < 2) { tone(520); move(k ? 1 : -1); } else start(); }; b.addEventListener('pointerdown', () => press(1)); for (const e of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(e, () => press(0)); });
 
 // Links to a game (sign, start button) scroll the screen instead of the page.
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const i = games.findIndex(g => g.id === a.hash.slice(1)); tone(520); go(i); });
@@ -53,21 +63,21 @@ addEventListener('wheel', e => { if ($('box').open || e.ctrlKey) return; const d
 
 addEventListener('keydown', e => { if ($('box').open || e.metaKey || e.ctrlKey || e.altKey) return;
   const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, s: 1, d: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1, w: -1, a: -1 }[e.key];
-  if (d) { e.preventDefault(); if (!e.repeat) step(d); } else if (e.key === 'Home') { e.preventDefault(); go(0); } else if (e.key === 'End') { e.preventDefault(); go(N - 1); } });
+  if (d) { e.preventDefault(); if (!e.repeat || !at) move(d); } else if (e.key === 'Home') { e.preventDefault(); go(0); } else if (e.key === 'End') { e.preventDefault(); go(N - 1); } });
 
 // Joystick: pull it up, down, left or right. A plain click goes to the next game.
 let back; function lean(x, y, hold) { stick.style.setProperty('--rx', x * 26 + 'deg'); stick.style.setProperty('--ry', 1 - y * .3); deck({ x, y }); clearTimeout(back); if (!hold) back = setTimeout(() => { stick.style.removeProperty('--rx'); stick.style.removeProperty('--ry'); deck({ x: 0, y: 0 }); }, 170); }
 let grab = null, pulled = false;
 stick.addEventListener('pointerdown', e => { grab = [e.clientX, e.clientY]; pulled = false; stick.setPointerCapture(e.pointerId); });
 stick.addEventListener('pointermove', e => { if (!grab) return; const lim = v => Math.max(-1, Math.min(1, v / 40)), x = lim(e.clientX - grab[0]), y = lim(e.clientY - grab[1]); const big = Math.abs(x) > Math.abs(y) ? x : y;
-  if (Math.abs(big) > .55 && !pulled) { pulled = true; step(Math.sign(big)); } if (Math.abs(big) < .3 && pulled && performance.now() - moved > 250) pulled = false; lean(x, y, true); });
+  if (Math.abs(big) > .55 && !pulled) { pulled = true; move(Math.sign(big)); } if (Math.abs(big) < .3 && pulled && performance.now() - moved > 250) pulled = false; lean(x, y, true); });
 const drop = () => { grab = null; lean(0, 0); }; stick.addEventListener('pointerup', drop); stick.addEventListener('pointercancel', drop);
-stick.addEventListener('click', () => { if (!pulled) step(1); pulled = false; });
+stick.addEventListener('click', () => { if (!pulled) move(1); pulled = false; });
 
 // Gamepad: stick or d-pad to move, first button to play.
 let pad = {}; function gamepad() { const g = [...(navigator.getGamepads?.() || [])].find(Boolean); if (!g || $('box').open) return;
   const n = { up: g.buttons[12]?.pressed || g.buttons[14]?.pressed || g.axes[1] < -.6 || g.axes[0] < -.6, down: g.buttons[13]?.pressed || g.buttons[15]?.pressed || g.axes[1] > .6 || g.axes[0] > .6, a: g.buttons[0]?.pressed };
-  if (n.up && !pad.up) step(-1); if (n.down && !pad.down) step(1); if (n.a && !pad.a) { const p = games[at].querySelector('.play'); if (p) at ? location.assign(p.href) : go(1); } pad = n; }
+  if (n.up && !pad.up) move(-1); if (n.down && !pad.down) move(1); if (n.a && !pad.a) { const p = games[at].querySelector('.play'); at && p ? location.assign(p.href) : start(); } pad = n; }
 
 // Screenshots
 let shots = [], J = 0; const show = () => { const i = shots[J]; $('big').src = i.src; $('big').alt = $('cap').textContent = i.alt; }, turn = d => { J = (J + d + shots.length) % shots.length; show(); };
