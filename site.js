@@ -1,3 +1,35 @@
+/* First screen: pick a game, see it on the big screen */
+{
+  const screen = document.getElementById('screen'), name = document.getElementById('picked');
+  const shots = [...screen.querySelectorAll('img')], picks = [...document.querySelectorAll('#picks button')];
+  const show = n => {
+    if (shots[n].classList.contains('is-on')) return;
+    shots.forEach((img, i) => img.classList.toggle('is-on', i === n));
+    picks.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+    screen.href = picks[n].dataset.to;
+    screen.setAttribute('aria-label', 'Go to ' + picks[n].dataset.name);
+    name.textContent = picks[n].dataset.name;
+  };
+  picks.forEach((b, i) => {
+    b.addEventListener('click', () => show(i));
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(i); });
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const n = (i + d + picks.length) % picks.length;
+      picks[n].focus(); show(n);
+    });
+  });
+}
+
+/* The large screenshots switch on like an old screen, once */
+{
+  const io = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: .2 });
+  document.querySelectorAll('[data-power]').forEach(el => io.observe(el));
+}
+
 /* Larger screenshots */
 {
   const $ = id => document.getElementById(id), box = $('box');
@@ -30,7 +62,7 @@
 
 /* Mark the game you are looking at in the bar */
 {
-  const links = [...document.querySelectorAll('.bar div a')];
+  const links = [...document.querySelectorAll('.bar__links a')];
   const seen = new IntersectionObserver(list => list.forEach(e => {
     const a = links.find(l => l.hash === '#' + e.target.id);
     if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');

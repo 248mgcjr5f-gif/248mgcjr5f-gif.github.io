@@ -9,95 +9,157 @@
 <meta property="og:description" content="Seven games made by Anthony. Six of them play right in your browser.">
 <meta property="og:image" content="https://248mgcjr5f-gif.github.io/img/share.jpg">
 <meta property="og:url" content="https://248mgcjr5f-gif.github.io/">
-<meta name="theme-color" content="#ff7a45">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff7a45'/%3E%3Cpath d='M10 6l16 10-16 10z' fill='%2316141c'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/special-gothic-expanded-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#120617">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff5a00'/%3E%3Cpath d='M10 6l16 10-16 10z' fill='%23120617'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bungee-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-<nav class="bar" aria-label="Games"><a class="home" href="#top">The Portfolio</a><div><a href="#coast-racer" class="c-coast-racer">Coast Racer</a><a href="#fjordkrim" class="c-fjordkrim">FjordKrim</a><a href="#bunkered" class="c-bunkered">Bunkered</a><a href="#ironshore" class="c-ironshore">Ironshore</a><a href="#sand-city" class="c-sand-city">Sand City</a><a href="#plastic-peloton" class="c-plastic-peloton">Plastic Peloton</a><a href="#pip" class="c-pip">Tellen met Pip</a></div></nav>
-<header class="open">
-  <h1>The Portfolio</h1>
-  <p>Seven games made by Anthony. Six of them play right in your browser.</p>
-  <div class="heads"><a href="#coast-racer"><b><img src="img/hero-coast.webp" width="1300" height="1100" alt="" ></b><span>Coast Racer</span></a><a href="#fjordkrim"><b><img src="img/hero-fjord.webp" width="1400" height="1008" alt="" ></b><span>FjordKrim</span></a><a href="#bunkered"><b><img src="img/hero-bunker.webp" width="1100" height="1500" alt="" ></b><span>Bunkered</span></a><a href="#ironshore"><b><img src="img/hero-iron.webp" width="865" height="900" alt="" ></b><span>Ironshore</span></a></div>
-  <a class="cue" href="#games">Scroll down to see the games <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15M3.5 10.5L10 17l6.5-6.5"/></svg></a>
+<a class="skip" href="#games">Skip to the games</a>
+<nav class="bar" aria-label="Games"><div class="container"><a class="home" href="#top">The Portfolio</a><div class="bar__links"><a href="#coast-racer">Coast Racer</a><a href="#fjordkrim">FjordKrim</a><a href="#bunkered">Bunkered</a><a href="#ironshore">Ironshore</a><a href="#sand-city">Sand City</a><a href="#plastic-peloton">Plastic Peloton</a><a href="#pip">Tellen met Pip</a></div></div></nav>
+
+<header class="hero">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1>The Portfolio</h1>
+      <p class="lead">Seven games made by Anthony. Six play right in your browser.</p>
+      <a class="btn" href="#games">See the games</a>
+    </div>
+    <div class="select">
+      <a class="screen crt" id="screen" href="#coast-racer" aria-label="Go to Coast Racer">
+        <img src="img/coast-2.webp" width="1440" height="810" alt="Coast Racer" fetchpriority="high" class="is-on">
+        <img src="img/fjord-2.webp" width="1020" height="574" alt="FjordKrim" >
+        <img src="img/bunker-1.webp" width="1440" height="810" alt="Bunkered" >
+        <img src="img/iron-1.webp" width="1440" height="810" alt="Ironshore" >
+        <img src="img/sand-1.webp" width="866" height="487" alt="Sand City" >
+        <img src="img/plastic-1.webp" width="1440" height="810" alt="Plastic Peloton" >
+        <img src="img/pip-1.webp" width="1360" height="765" alt="Tellen met Pip" >
+      </a>
+      <div class="picks" id="picks" role="group" aria-label="Pick a game to look at">
+        <button type="button" aria-pressed="true" data-to="#coast-racer" data-name="Coast Racer" aria-label="Show Coast Racer"><img src="img/coast-2.webp" width="1440" height="810" alt="" ></button>
+        <button type="button" aria-pressed="false" data-to="#fjordkrim" data-name="FjordKrim" aria-label="Show FjordKrim"><img src="img/fjord-2.webp" width="1020" height="574" alt="" ></button>
+        <button type="button" aria-pressed="false" data-to="#bunkered" data-name="Bunkered" aria-label="Show Bunkered"><img src="img/bunker-1.webp" width="1440" height="810" alt="" ></button>
+        <button type="button" aria-pressed="false" data-to="#ironshore" data-name="Ironshore" aria-label="Show Ironshore"><img src="img/iron-1.webp" width="1440" height="810" alt="" ></button>
+        <button type="button" aria-pressed="false" data-to="#sand-city" data-name="Sand City" aria-label="Show Sand City"><img src="img/sand-1.webp" width="866" height="487" alt="" ></button>
+        <button type="button" aria-pressed="false" data-to="#plastic-peloton" data-name="Plastic Peloton" aria-label="Show Plastic Peloton"><img src="img/plastic-1.webp" width="1440" height="810" alt="" ></button>
+        <button type="button" aria-pressed="false" data-to="#pip" data-name="Tellen met Pip" aria-label="Show Tellen met Pip"><img src="img/pip-1.webp" width="1360" height="765" alt="" ></button>
+      </div>
+      <p class="select__name" id="picked" aria-live="polite">Coast Racer</p>
+    </div>
+  </div>
 </header>
-<main>
+
+<main class="container">
 <h2 id="games">Main games</h2>
-<section class="game c-coast-racer" id="coast-racer">
-  <h3>Coast Racer</h3>
-  <div class="about"><p>An arcade racer in the spirit of the beach racers of the 80s. Drive an open roadster through five stages, choose your own route at every fork, and beat five rivals and the clock. Hitchhikers give you extra time and a perk of their own.</p><a class="play" href="https://248mgcjr5f-gif.github.io/CoastRacer/" target="_blank" rel="noopener"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Play Coast Racer</a></div>
-  <dl><div><dt>Type</dt><dd>Arcade racer</dd></div><div><dt>Language</dt><dd>Dutch only</dd></div><div><dt>Controls</dt><dd>Keyboard, gamepad or touch</dd></div></dl>
+<section class="game p1" id="coast-racer">
+  <div class="game__head">
+    <div class="game__text">
+      <h3>Coast Racer</h3>
+      <p>An arcade racer in the spirit of the beach racers of the 80s. Drive an open roadster through five stages, choose your own route at every fork, and beat five rivals and the clock. Hitchhikers give you extra time and a perk of their own.</p>
+      <a class="btn" href="https://248mgcjr5f-gif.github.io/CoastRacer/" target="_blank" rel="noopener">Play Coast Racer</a>
+    </div>
+    <div class="game__facts">
+      <p class="score"><b class="figure">5</b> stages</p>
+      <dl><div><dt>Type</dt><dd>Arcade racer</dd></div><div><dt>Language</dt><dd>Dutch only</dd></div><div><dt>Controls</dt><dd>Keyboard, gamepad or touch</dd></div></dl>
+    </div>
+  </div>
   <div class="shots">
-    <figure><button type="button" class="shot"><img src="img/coast-1.webp" width="1440" height="810" alt="Along the Riviera" loading="lazy"></button><figcaption>Along the Riviera</figcaption></figure>
+    <figure><button type="button" class="shot" data-power><img src="img/coast-1.webp" width="1440" height="810" alt="Along the Riviera" loading="lazy"></button><figcaption>Along the Riviera</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/coast-3.webp" width="1440" height="810" alt="Sparks on the alpine pass" loading="lazy"></button><figcaption>Sparks on the alpine pass</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/coast-2.webp" width="1440" height="810" alt="Neon city at night" loading="lazy"></button><figcaption>Neon city at night</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/coast-4.webp" width="1440" height="810" alt="Blossom valley" loading="lazy"></button><figcaption>Blossom valley</figcaption></figure>
   </div>
 </section>
-<section class="game c-fjordkrim" id="fjordkrim">
-  <h3>FjordKrim</h3>
-  <div class="about"><p>An open-world crime game seen from above, set in a tongue-in-cheek Norway. You are Odd-Geir, three months behind on the rent. Borrow a car or a boat, take jobs from the red phone booth and stay ahead of the police in 48 missions.</p><a class="play" href="https://248mgcjr5f-gif.github.io/fjordkrim/" target="_blank" rel="noopener"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Play FjordKrim</a></div>
-  <dl><div><dt>Type</dt><dd>Open-world crime game</dd></div><div><dt>Language</dt><dd>English, Dutch and Norwegian</dd></div><div><dt>Plays on</dt><dd>Computer and phone</dd></div></dl>
+<section class="game p2" id="fjordkrim">
+  <div class="game__head">
+    <div class="game__text">
+      <h3>FjordKrim</h3>
+      <p>An open-world crime game seen from above, set in a tongue-in-cheek Norway. You are Odd-Geir, three months behind on the rent. Borrow a car or a boat, take jobs from the red phone booth and stay ahead of the police in 48 missions.</p>
+      <a class="btn" href="https://248mgcjr5f-gif.github.io/fjordkrim/" target="_blank" rel="noopener">Play FjordKrim</a>
+    </div>
+    <div class="game__facts">
+      <p class="score"><b class="figure">48</b> missions</p>
+      <dl><div><dt>Type</dt><dd>Open-world crime game</dd></div><div><dt>Language</dt><dd>English, Dutch and Norwegian</dd></div><div><dt>Plays on</dt><dd>Computer and phone</dd></div></dl>
+    </div>
+  </div>
   <div class="shots">
-    <figure><button type="button" class="shot"><img src="img/fjord-5.webp" width="1440" height="810" alt="Doing 143 past the football pitch" loading="lazy"></button><figcaption>Doing 143 past the football pitch</figcaption></figure>
+    <figure><button type="button" class="shot" data-power><img src="img/fjord-5.webp" width="1440" height="810" alt="Doing 143 past the football pitch" loading="lazy"></button><figcaption>Doing 143 past the football pitch</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/fjord-2.webp" width="1020" height="574" alt="The opening film in 3D" loading="lazy"></button><figcaption>The opening film in 3D</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/fjord-3.webp" width="1440" height="810" alt="Down from snowy Dovrefjell" loading="lazy"></button><figcaption>Down from snowy Dovrefjell</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/fjord-4.webp" width="1440" height="810" alt="The police have lost you" loading="lazy"></button><figcaption>The police have lost you</figcaption></figure>
   </div>
 </section>
-<section class="game c-bunkered" id="bunkered">
-  <h3>Bunkered</h3>
-  <div class="about"><p>A cosy building game about the end of the world. Dig out rooms under the ash, from a generator and a water well to a café and a cinema. Give everyone a job, or a chair by the fire, and send someone up to the surface and hope for the best.</p><a class="play" href="https://248mgcjr5f-gif.github.io/Bunkered/" target="_blank" rel="noopener"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Play Bunkered</a></div>
-  <dl><div><dt>Type</dt><dd>Building game</dd></div><div><dt>Language</dt><dd>English and Dutch</dd></div><div><dt>First load</dt><dd>About 83 MB</dd></div></dl>
+<section class="game p1" id="bunkered">
+  <div class="game__head">
+    <div class="game__text">
+      <h3>Bunkered</h3>
+      <p>A cosy building game about the end of the world. Dig out rooms under the ash, from a generator and a water well to a café and a cinema. Give everyone a job, or a chair by the fire, and send someone up to the surface and hope for the best.</p>
+      <a class="btn" href="https://248mgcjr5f-gif.github.io/Bunkered/" target="_blank" rel="noopener">Play Bunkered</a>
+    </div>
+    <div class="game__facts">
+      <p class="score"><b class="figure">83</b> MB on first load</p>
+      <dl><div><dt>Type</dt><dd>Building game</dd></div><div><dt>Language</dt><dd>English and Dutch</dd></div></dl>
+    </div>
+  </div>
   <div class="shots">
-    <figure><button type="button" class="shot"><img src="img/bunker-1.webp" width="1440" height="810" alt="Day 14, with a full house" loading="lazy"></button><figcaption>Day 14, with a full house</figcaption></figure>
+    <figure><button type="button" class="shot" data-power><img src="img/bunker-1.webp" width="1440" height="810" alt="Day 14, with a full house" loading="lazy"></button><figcaption>Day 14, with a full house</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/bunker-2.webp" width="1100" height="619" alt="Ash above, a fire below" loading="lazy"></button><figcaption>Ash above, a fire below</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/bunker-3.webp" width="1280" height="720" alt="Day one: three people, one lamp" loading="lazy"></button><figcaption>Day one: three people, one lamp</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/bunker-4.webp" width="1440" height="810" alt="Marmalade the cat moves in" loading="lazy"></button><figcaption>Marmalade the cat moves in</figcaption></figure>
   </div>
 </section>
 <h2>In development</h2>
-<section class="game c-ironshore" id="ironshore">
-  <h3>Ironshore</h3>
-  <div class="about"><p>A real-time strategy game in the spirit of the classic base builders. Six nations fight over Lumen, a glowing crystal that grows along the coast. Build a base, keep the harvesters running and take the shoreline by land, air and sea.</p><p class="wait">Not playable yet</p></div>
-  <dl><div><dt>Type</dt><dd>Real-time strategy</dd></div><div><dt>Nations</dt><dd>European Union, Russia, China, United States, India and Japan</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl>
+<section class="game p2" id="ironshore">
+  <div class="game__head">
+    <div class="game__text">
+      <h3>Ironshore</h3>
+      <p>A real-time strategy game in the spirit of the classic base builders. Six nations fight over Lumen, a glowing crystal that grows along the coast. Build a base, keep the harvesters running and take the shoreline by land, air and sea.</p>
+      <p class="wait">Not playable yet</p>
+    </div>
+    <div class="game__facts">
+      <p class="score"><b class="figure">6</b> nations</p>
+      <dl><div><dt>Type</dt><dd>Real-time strategy</dd></div><div><dt>Nations</dt><dd>European Union, Russia, China, United States, India and Japan</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl>
+    </div>
+  </div>
   <div class="shots">
-    <figure><button type="button" class="shot"><img src="img/iron-1.webp" width="1440" height="810" alt="Tanks holding the line" loading="lazy"></button><figcaption>Tanks holding the line</figcaption></figure>
+    <figure><button type="button" class="shot" data-power><img src="img/iron-1.webp" width="1440" height="810" alt="Tanks holding the line" loading="lazy"></button><figcaption>Tanks holding the line</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/iron-2.webp" width="1440" height="810" alt="A European base on the coast" loading="lazy"></button><figcaption>A European base on the coast</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/iron-3.webp" width="1088" height="612" alt="Desert" loading="lazy"></button><figcaption>Desert</figcaption></figure>
     <figure><button type="button" class="shot"><img src="img/iron-4.webp" width="1088" height="612" alt="Winter" loading="lazy"></button><figcaption>Winter</figcaption></figure>
   </div>
 </section>
-<h2>Smaller games</h2>
-<div class="smalls">
-<section class="small c-sand-city" id="sand-city">
+<section class="smalls" aria-labelledby="smaller">
+<h2 id="smaller">Smaller games</h2>
+<article class="small p1" id="sand-city">
   <h3>Sand City: Very Tide</h3>
   <p>Build a sand castle and defend it against the tide, and against whatever crawls out of the sea, from crabs and gulls to a kraken.</p>
   <p class="lang">English and Dutch</p>
-  <a class="play" href="https://248mgcjr5f-gif.github.io/sandcity/" target="_blank" rel="noopener"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Play Sand City</a>
+  <a class="btn" href="https://248mgcjr5f-gif.github.io/sandcity/" target="_blank" rel="noopener">Play Sand City</a>
   <figure><button type="button" class="shot"><img src="img/sand-1.webp" width="866" height="487" alt="A finished castle, before the tide" loading="lazy"></button><figcaption>A finished castle, before the tide</figcaption></figure>
-</section>
-<section class="small c-plastic-peloton" id="plastic-peloton">
+</article>
+<article class="small p2" id="plastic-peloton">
   <h3>Plastic Peloton</h3>
   <p>Turn-based tactics with toy soldiers in a child’s bedroom. Two armies of eight, against the computer or a friend on the same screen.</p>
   <p class="lang">Dutch only</p>
-  <a class="play" href="https://248mgcjr5f-gif.github.io/plastic-peloton/" target="_blank" rel="noopener"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Play Plastic Peloton</a>
+  <a class="btn" href="https://248mgcjr5f-gif.github.io/plastic-peloton/" target="_blank" rel="noopener">Play Plastic Peloton</a>
   <figure><button type="button" class="shot"><img src="img/plastic-1.webp" width="1440" height="810" alt="Toy soldiers on the play rug" loading="lazy"></button><figcaption>Toy soldiers on the play rug</figcaption></figure>
-</section>
-<section class="small c-pip" id="pip">
+</article>
+<article class="small p1" id="pip">
   <h3>Tellen met Pip</h3>
   <p>A counting game for children from 4 to 7. Count, add and compare, then spend the stars you earn on a little house of your own.</p>
   <p class="lang">Dutch only</p>
-  <a class="play" href="https://248mgcjr5f-gif.github.io/pip/" target="_blank" rel="noopener"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Play Tellen met Pip</a>
+  <a class="btn" href="https://248mgcjr5f-gif.github.io/pip/" target="_blank" rel="noopener">Play Tellen met Pip</a>
   <figure><button type="button" class="shot"><img src="img/pip-1.webp" width="1360" height="765" alt="Pip says hello" loading="lazy"></button><figcaption>Pip says hello</figcaption></figure>
+</article>
 </section>
-</div>
 </main>
-<footer><p>Made by Anthony</p><a href="#top">Back to top</a></footer>
+
+<footer class="mast crt"><div class="container"><p class="mast__name">The Portfolio</p><p>Made by Anthony</p><a href="#top">Back to top</a></div></footer>
+
 <dialog id="box" aria-label="Screenshot">
-  <img id="boxImg" alt="">
-  <div class="bar"><p id="boxTxt"></p><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div>
+  <img id="boxImg" src="img/coast-1.webp" alt="" loading="lazy">
+  <div class="box__bar"><p id="boxTxt"></p><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div>
 </dialog>
 <script src="site.js"></script>
 </body>
