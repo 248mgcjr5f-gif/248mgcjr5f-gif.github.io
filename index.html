@@ -16,15 +16,16 @@
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="stage" aria-hidden="true"></canvas>
 <div class="cabinet">
   <a class="sign" href="#top"><h1>The Portfolio</h1></a>
   <div class="speaker"><i></i><button id="snd" type="button" aria-pressed="false">Sound off</button><i></i></div>
   <div class="bezel"><div class="glass">
     <div id="art" aria-hidden="true"></div><canvas id="air" aria-hidden="true"></canvas>
     <main id="games" tabindex="0" aria-label="Games">
-      <section class="game title" id="top" data-body="#2148c7" data-one="#ffe9c2" data-two="#f0433a" data-air="spark" style="--i:url(img/coast-2.webp);--p:50% 30%">
+      <section class="game title" id="top" data-body="#2148c7" data-one="#ffe9c2" data-two="#f0433a" data-air="spark" style="--i:url(img/coast-2.webp);--p:50% 24%;--z:112% auto;--pm:50% 30%">
         <p class="big">Seven games made by Anthony</p>
-        <p>Scroll, or pull the joystick.</p>
+        <p>Scroll, or use the joystick.</p>
         <a class="play" href="#coast-racer">See the games</a>
       </section>
       <section class="game" id="coast-racer" data-body="#0b8a9e" data-one="#ffe25a" data-two="#e8365a" data-air="spark" style="--i:url(img/hero-coast.webp);--p:0% 56%;--z:132% auto;--pm:50% 60%;--f:'Racing Sans One';--fs:min(7.6vw,13dvh);--fm:13vw;--one:#ffe25a;--two:#e8365a;--on:#fff">
@@ -101,10 +102,12 @@
   </div></div>
   <nav class="deck" aria-label="Controls">
     <button class="stick" type="button" aria-label="Next game"><span></span></button>
-    <div class="picks"><div class="set" role="group" aria-label="Main game"><ul><li><a class="pick" href="#coast-racer" style="--k:#16b5cc"><i></i>Coast Racer</a></li><li><a class="pick" href="#fjordkrim" style="--k:#8a5cf0"><i></i>FjordKrim</a></li><li><a class="pick" href="#bunkered" style="--k:#d6492c"><i></i>Bunkered</a></li></ul></div><div class="set" role="group" aria-label="In development"><ul><li><a class="pick" href="#ironshore" style="--k:#9aa777"><i></i>Ironshore</a></li></ul></div><div class="set small" role="group" aria-label="Smaller game"><ul><li><a class="pick" href="#sand-city" style="--k:#ffd23f"><i></i>Sand City</a></li><li><a class="pick" href="#plastic-peloton" style="--k:#ee3a4e"><i></i>Plastic Peloton</a></li><li><a class="pick" href="#pip" style="--k:#ff7db4"><i></i>Tellen met Pip</a></li></ul></div></div>
+    <button class="push" id="prev-game" type="button">Back</button>
+    <button class="push" id="next-game" type="button">Next</button>
   </nav>
 </div>
 <dialog id="box" aria-label="Screenshot"><img id="big" alt=""><div><button type="button" id="prev">Previous</button><p id="cap"></p><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div></dialog>
 <script src="site.js" defer></script>
+<script type="module" src="cabinet/cabinet.js"></script>
 </body>
 </html>
