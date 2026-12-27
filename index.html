@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Anthony's games</title>
+<meta name="claude:search" content="Een onepager met drie zelfgemaakte browsergames: Coast Racer, FjordKrim en Bunkered. Bovenaan staat een keuzescherm met drie schuine panelen, zoals in een speelhal; een klik start het spel. Daaronder krijgt elk spel een eigen wereld met screenshots, uitleg en een speelknop. Ook te noemen: gameportfolio, arcade, launcher.">
+<meta name="description" content="Coast Racer, FjordKrim en Bunkered: drie zelfgemaakte games die je meteen in je browser speelt.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Anthony's games">
+<meta property="og:description" content="Drie zelfgemaakte games die je meteen in je browser speelt.">
+<meta property="og:image" content="https://248mgcjr5f-gif.github.io/img/coast-2.webp">
+<meta property="og:url" content="https://248mgcjr5f-gif.github.io/">
+<meta name="theme-color" content="#0f0b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff4f6d'/%3E%3Cpath d='M11 7l14 9-14 9z' fill='%23fff3df'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Bungee&family=Caprasimo&family=Dela+Gothic+One&family=Figtree:wght@500;700;800&family=Mr+Dafoe&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#0f0b14;--cream:#fff3df;--gut:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font:500 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,p{margin:0}
+
+/* logo's in de letters van elk spel */
+.logo{line-height:.86;font-weight:400}
+.logo b,.logo i{display:block;font-weight:inherit}
+.l-coast b{font:italic 800 1em/.8 "Barlow Condensed","Arial Narrow",sans-serif;background:linear-gradient(#fff 10%,#ffe9a8 44%,#ff8a4a 52%,#ff4f6d 86%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .12em .05em 0;width:fit-content}
+.l-coast i{font:400 1.1em/.7 "Mr Dafoe","Brush Script MT",cursive;color:#ffd23f;margin:-.2em 0 0 .4em;padding-bottom:.18em;text-shadow:0 2px 0 #c22b52}
+.l-fjord{font-family:Bungee,Impact,sans-serif;font-size:.86em;line-height:.88;text-shadow:0 .05em 0 #0b1c2a}
+.l-fjord i{font-style:normal;color:#ffc933}
+.l-bunker{font-family:Caprasimo,Georgia,serif;color:#ffe3b0;font-size:.92em;line-height:1;text-shadow:0 .04em .16em #000a}
+
+/* keuzescherm */
+.select{min-height:100svh;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;padding:26px var(--gut) 20px}
+h1{font:400 clamp(32px,5vw,52px)/1.05 "Dela Gothic One",Impact,sans-serif}
+.top p{max-width:34ch;font-size:18px;line-height:1.4}
+.stage{flex:1;display:flex;min-height:520px;--k:clamp(36px,5vw,84px);overflow:hidden}
+.pane{position:relative;flex:1 1 0;overflow:hidden;text-decoration:none;margin-left:calc(10px - var(--k));clip-path:polygon(var(--k) 0,100% 0,calc(100% - var(--k)) 100%,0 100%);transition:flex-grow .45s cubic-bezier(.2,.8,.2,1);background:var(--c)}
+.pane:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--k)) 100%,0 100%)}
+.pane:last-child{clip-path:polygon(var(--k) 0,100% 0,100% 100%,0 100%)}
+.pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pane::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,var(--c) 96%)}
+.pane div{position:absolute;z-index:1;left:calc(var(--k)*.55 + 22px);right:calc(var(--k) + 8px);bottom:30px;display:grid;gap:12px;justify-items:start}
+.pane .logo{font-size:clamp(44px,5.6vw,88px)}.pane .l-bunker{font-size:clamp(32px,4.3vw,68px)}
+.pane .line{font-size:17px;line-height:1.35;max-width:26ch;text-shadow:0 1px 6px #000a}
+.pane.on{flex-grow:1.55}.pane.on img{transform:scale(1.05)}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px 0 22px;font-weight:800;font-size:19px;text-decoration:none;color:var(--bt);background:var(--b);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .15s}
+.go::before{content:"";width:13px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.pane.on .go,.go:hover{transform:translateX(6px)}
+.pane:focus-visible{outline:0}.pane:focus-visible .go{outline:3px solid #fff;outline-offset:-6px}
+.keys{padding:14px var(--gut) 16px;font-size:16px;text-align:center}
+kbd{font:700 15px/1 Figtree,sans-serif;display:inline-block;padding:6px 9px;margin:0 2px;border-radius:6px;background:#fff3df;color:#0f0b14;box-shadow:0 3px 0 #b5a690}
+@media(hover:none){.keys{display:none}}
+
+/* werelden */
+.world{position:relative;background:var(--bg);padding:clamp(56px,8vw,120px) var(--gut) clamp(90px,13vw,190px)}
+.in{max-width:1240px;margin:auto;position:relative;z-index:1}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 56px;align-items:end;margin-bottom:34px}
+.head .logo{font-size:clamp(68px,10vw,136px)}.head .l-bunker{font-size:clamp(60px,7.4vw,100px)}
+.head p{font-size:19px;max-width:56ch;margin-bottom:20px}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.act span{font-size:16px;max-width:36ch;line-height:1.35}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shots button{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;aspect-ratio:16/9;border-radius:4px}
+.shots button:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.shots img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shots button:hover img{transform:scale(1.03)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin:30px 0 0}
+.facts dt{font:400 clamp(24px,2.6vw,34px)/1.1 var(--f);color:var(--b);font-style:var(--fs,normal);font-weight:var(--fw,400)}
+.facts dd{margin:6px 0 0;max-width:38ch}
+.edge{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(60px,10vw,150px);display:block}
+#coast-racer{--bg:linear-gradient(#150d42,#4a1f74 40%,#8a2f7c 80%,#ff7a5e)}
+#fjordkrim{--bg:linear-gradient(#0b1c2a,#12395a 62%,#1d5876)}
+#bunkered{--bg:linear-gradient(#2a1710,#140c08 40%,#0d0a08);padding-bottom:clamp(56px,8vw,110px)}
+
+footer{background:#f0a63c;color:#1a0f08;padding:34px var(--gut)}
+footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center}
+footer p{max-width:60ch}footer a{font-weight:800;display:inline-block;padding:10px 0}
+
+dialog{border:0;padding:0;background:none;width:min(1400px,96vw);max-width:none;max-height:none;color:inherit}
+dialog::backdrop{background:#0f0b14f0}
+dialog img{width:100%;max-height:78svh;object-fit:contain}
+dialog p{text-align:center;padding:12px 0}
+.ctl{display:flex;justify-content:center;gap:10px}
+.ctl button{min-height:48px;padding:0 20px;border:0;font:800 16px Figtree,sans-serif;background:var(--cream);color:var(--ink);cursor:pointer;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+
+@media(max-width:760px){
+ .stage{flex-direction:column;gap:0;--s:34px}
+ .pane,.pane:first-child,.pane:last-child{margin:0;flex:1 0 200px;clip-path:polygon(0 var(--s),100% 0,100% calc(100% - var(--s)),0 100%)}
+ .pane+.pane{margin-top:calc(8px - var(--s))!important}
+ .pane:first-child{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--s)),0 100%)}
+ .pane:last-child{clip-path:polygon(0 var(--s),100% 0,100% 100%,0 100%)}
+ .pane.on{flex-grow:1}
+ .pane::after{background:linear-gradient(90deg,var(--c),transparent 78%)}
+ .pane div{left:16px;right:16px;bottom:44px;gap:10px}.pane .line{display:none}
+ .pane .logo{font-size:52px}.pane .l-bunker{font-size:46px}.go{min-height:46px;font-size:17px}
+ .top{padding-block:20px 16px}.keys{display:none}
+ .head{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .shots button:first-child{aspect-ratio:16/9}.shots button:last-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="select">
+  <div class="top"><h1>Anthony’s games</h1><p>Drie zelfgemaakte werelden. Kies er een en speel meteen in je browser.</p></div>
+  <nav class="stage" id="stage" aria-label="Kies een game"></nav>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> kiezen, <kbd>Enter</kbd> spelen</p>
+</header>
+<main id="worlds"></main>
+<footer><div><p>Gemaakt door Anthony. De screenshots komen uit de games zelf.</p><a href="https://github.com/248mgcjr5f-gif">Meer op GitHub</a></div></footer>
+<dialog id="box" aria-label="Screenshot"><img id="boxImg" alt=""><p id="boxTxt"></p><div class="ctl"><button type="button" id="prev">Vorige</button><button type="button" id="shut">Sluiten</button><button type="button" id="next">Volgende</button></div></dialog>
+<script>
+{
+/* Nieuw spel toevoegen: zet een blok bij in deze lijst en de afbeeldingen in img/. */
+const GAMES = [
+  { id: 'coast-racer', name: 'Coast Racer', logo: '<span class="logo l-coast"><b>COAST</b><i>Racer</i></span>',
+    url: 'https://248mgcjr5f-gif.github.io/CoastRacer/',
+    hero: 'hero-coast', pos: '50% 60%', c: '#3a1550', b: '#ffd23f', bt: '#1a1230', f: "'Barlow Condensed',sans-serif", extra: '--fs:italic;--fw:800',
+    line: 'Racen langs de kust, met de klok op je hielen.',
+    text: 'Een arcaderacer in de geest van de strandracers uit de jaren 80. Je rijdt met open dak door negen landschappen, kiest bij elke splitsing je eigen route en probeert vijf rivalen en de klok voor te blijven.',
+    note: 'Toetsenbord, gamepad of je duim op het scherm.',
+    shots: [['coast-1', 'Vol gas langs de Riviera'], ['coast-2', 'Neonstad bij nacht'], ['coast-3', 'Vonken tegen de vangrail in de Alpen'], ['coast-4', 'Tussen de bloesems']],
+    facts: [['Vijf etappes', 'Bij elke splitsing kies je zelf waar de rit heen gaat.'], ['Lifters', 'Pik ze op voor extra tijd en een eigen voordeel.'], ['Topscores', 'De beste tien ritten, voor iedereen te zien.']],
+    edge: '<path fill="#0b1c2a" d="M0 150V96l90-44 60 30 110-72 84 62 70-30 96 58 120-90 92 66 66-28 104 54 118-84 84 60 90-40 116 54V150z"/>' },
+  { id: 'fjordkrim', name: 'FjordKrim', logo: '<span class="logo l-fjord"><b>FJORD</b><i>KRIM</i></span>',
+    url: 'https://claude.ai/artifact/XKnJ9oiPWvNjFogQRD9k7W',
+    hero: 'hero-fjord', pos: '58% 50%', c: '#0b1c3a', b: '#ffc933', bt: '#111', f: 'Bungee,sans-serif',
+    line: 'Een kruimeldief in een land vol fjorden, brunost en tolpoorten.',
+    text: 'Een openwereldgame van bovenaf, in een Noorwegen met een flinke knipoog. Je bent Odd-Geir, drie maanden achter met de huur. Pik een auto, neem klussen aan via de rode telefooncel en blijf de politie voor.',
+    note: 'Op computer en telefoon. Engels, Nederlands en Noors.',
+    shots: [['fjord-1', 'Met 198 door Bryggen'], ['fjord-2', 'De openingsfilm in 3D'], ['fjord-3', 'Van het besneeuwde Dovrefjell de stad in'], ['fjord-4', 'De politie is je kwijt']],
+    facts: [['48 missies', 'Voor maffiabazen, een skiclub en een meubelgigant.'], ['Auto en boot', 'Dag en nacht, regen en een wintermodus.'], ['3D-films', 'Getekende tussenfilmpjes met een eigen soundtrack.']],
+    edge: '<path fill="#3a2219" d="M0 150V92h120l8-14h70l6 14h96V40h8v52h60l20-10 40 10h90V66h54v26h130l14-62 4 0 14 62h150V74h36v-22h40v40h110l26-14 40 14H1300V150z"/><path fill="#2a1710" d="M0 150v-38l200-6 220 10 260-12 240 10 280-8 100 5V150z"/>' },
+  { id: 'bunkered', name: 'Bunkered', logo: '<span class="logo l-bunker">Bunkered</span>',
+    url: 'https://248mgcjr5f-gif.github.io/Bunkered/',
+    hero: 'hero-bunker', pos: '50% 62%', c: '#140c08', b: '#f0a63c', bt: '#1a0f08', f: 'Caprasimo,serif',
+    line: 'Boven is de wereld op. Beneden brandt er licht.',
+    text: 'Een gezellig bouwspel over het einde van de wereld. Graaf kamers uit, zet je bewoners aan het werk en hou de hoop erin. Met een ketel, een bibliotheek en een kat in de luchtkoker.',
+    note: 'Engels en Nederlands. Eerste keer laden is zo\'n 83&nbsp;MB.',
+    shots: [['bunker-1', 'Een volle bunker'], ['bunker-2', 'As boven, haardvuur beneden'], ['bunker-3', 'Drie mensen, één lamp'], ['bunker-4', 'Marmalade heeft de warmste plek gevonden']],
+    facts: [['Bouwen', 'Van generator en waterput tot café en bioscoop.'], ['Bewoners', 'Iedereen krijgt een taak, of een stoel bij de haard.'], ['Buiten', 'Stuur iemand naar boven en hoop dat het goed gaat.']],
+    edge: '' }
+];
+const $ = i => document.getElementById(i), link = 'target="_blank" rel="noopener"';
+$('stage').innerHTML = GAMES.map(g => `<a class="pane" href="${g.url}" ${link} aria-label="Speel ${g.name}" style="--c:${g.c};--b:${g.b};--bt:${g.bt};--pos:${g.pos}"><img src="img/${g.hero}.webp" alt=""><div>${g.logo}<span class="line">${g.line}</span><span class="go">Speel</span></div></a>`).join('');
+$('worlds').innerHTML = GAMES.map((g, n) => `<section class="world" id="${g.id}" aria-label="${g.name}" style="--b:${g.b};--bt:${g.bt};--f:${g.f};${g.extra || ''}"><div class="in">
+  <div class="head"><h2 aria-label="${g.name}">${g.logo}</h2><div><p>${g.text}</p><div class="act"><a class="go" href="${g.url}" ${link} aria-label="Speel ${g.name}">Speel nu</a><span>${g.note}</span></div></div></div>
+  <div class="shots">${g.shots.map((s, i) => `<button type="button" data-g="${n}" data-i="${i}" aria-label="Vergroot: ${s[1]}"><img src="img/${s[0]}.webp" alt="${s[1]}" ${n ? 'loading="lazy"' : ''}></button>`).join('')}</div>
+  <dl class="facts">${g.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl></div>
+  ${g.edge ? `<svg class="edge" viewBox="0 0 1300 150" preserveAspectRatio="none" aria-hidden="true">${g.edge}</svg>` : ''}</section>`).join('');
+
+/* keuzescherm */
+const panes = [...document.querySelectorAll('.pane')]; let at = 0;
+const pick = n => { at = (n + panes.length) % panes.length; panes.forEach((p, i) => p.classList.toggle('on', i === at)); };
+panes.forEach((p, i) => { p.addEventListener('pointerenter', () => pick(i)); p.addEventListener('focus', () => pick(i)); });
+pick(0);
+
+/* screenshots groot */
+const box = $('box'); let g = 0, i = 0;
+const show = (a, b) => { g = a; const s = GAMES[g].shots; i = (b + s.length) % s.length; $('boxImg').src = `img/${s[i][0]}.webp`; $('boxImg').alt = s[i][1]; $('boxTxt').textContent = `${GAMES[g].name}: ${s[i][1]}`; if (!box.open) box.showModal(); };
+$('worlds').addEventListener('click', e => { const b = e.target.closest('.shots button'); if (b) show(+b.dataset.g, +b.dataset.i); });
+$('prev').onclick = () => show(g, i - 1); $('next').onclick = () => show(g, i + 1); $('shut').onclick = () => box.close();
+box.addEventListener('click', e => { if (e.target === box) box.close(); });
+addEventListener('keydown', e => {
+  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (box.open) { if (d) show(g, i + d); return; }
+  if (scrollY > innerHeight * .5) return;
+  if (d) { e.preventDefault(); pick(at + d); panes[at].focus({ preventScroll: true }); }
+  else if (e.key === 'Enter' && document.activeElement === document.body) panes[at].click();
+});
+}
+</script>
+</body>
+</html>
