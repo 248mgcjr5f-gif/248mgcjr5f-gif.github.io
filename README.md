@@ -6,7 +6,7 @@ A plain website without a build step: `index.html`, `style.css` (with `tokens.cs
 
 ## Adding a game
 
-Copy a `<section class="game">` in `index.html` and give it its own `id`. Every main game has the same parts in the same order: name, text and play button, one number with the facts, one large screenshot, three small ones. Use `p1` (orange) or `p2` (yellow-green) so neighbours alternate. Smaller games use `<article class="small">` with one screenshot. Add the game to the bar at the top, and to the screen and the small pictures on the first screen (same order in both). Use `<p class="wait">` instead of the play button for a game that can't be played yet. Images go in `img/` as `.webp`, 16:9.
+Copy a `<section class="game">` in `index.html` and give it its own `id`. Every main game has the same parts in the same order: name, text and play button, one number with the facts, one large screenshot, three small ones. Use `p1` (pink) or `p2` (gold) so neighbours alternate. Smaller games use `<article class="small">` with one screenshot. Add the game to the bar at the top, and to the screen and the small pictures on the first screen (same order in both). Use `<p class="wait">` instead of the play button for a game that can't be played yet. Images go in `img/` as `.webp`, 16:9.
 
 ## Copies of the games
 
