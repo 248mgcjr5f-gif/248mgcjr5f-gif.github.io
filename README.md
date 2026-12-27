@@ -1,15 +1,17 @@
 # The Portfolio
 
-One-page site with Coast Racer, FjordKrim, Bunkered a preview of Ironshore, and the smaller games Sand City, Plastic Peloton and Tellen met Pip: https://248mgcjr5f-gif.github.io/
+One page with seven games by Anthony: https://248mgcjr5f-gif.github.io/
 
-A plain website without a build step: `index.html` and the `img/` folder. Every push to `main` goes live by itself.
+A plain website without a build step: `index.html`, `style.css`, `site.js`, `img/` and `fonts/`. Every push to `main` goes live by itself.
 
 ## Adding a game
 
-Add a block to the `GAMES` list in `index.html` (name, link, colours, texts, screenshots) and put its images in `img/` as `.webp`. The first screenshot is the large one. Leave `url` empty to show a game as a preview without a play button.
+Copy a `<section>` in `index.html`, give it its own `id`, add that `id` to the list of names on the cover, and give the section its own background colour in `style.css`. Smaller games use `class="small"`. Leave out the `play` link to show a game as a preview. Images go in `img/` as `.webp`.
 
-Smaller games go in the `SMALL` list and appear side by side at the bottom.
+Buttons with `class="shot"` open the screenshot large. The Coast Racer frame with four landscapes is in `site.js`; it needs screenshots with the car in the same spot.
 
-`pip/index.html` is a copy of `ios/TellenMetPip/Web/index.html` from the TellenMetPip repository. Copy it again after changing the game.
+## Copies of the games
 
-`fjordkrim/`, `sandcity/` and `plastic-peloton/` are copies of the playable files from the FjordKrim, SandCity and plastic-peloton repositories. Copy them again after changing a game.
+`pip/index.html` is a copy of `ios/TellenMetPip/Web/index.html` from the TellenMetPip repository. `fjordkrim/`, `sandcity/` and `plastic-peloton/` are copies of the playable files from their own repositories. Copy them again after changing a game.
+
+Cover art: `fjordkrim/art/kade_l.webp` and `kade_p.webp`, with the sky left open. Fonts: Special Gothic and Special Gothic Expanded One (SIL Open Font License).
