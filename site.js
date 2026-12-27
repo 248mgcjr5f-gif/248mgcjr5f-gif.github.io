@@ -1,31 +1,3 @@
-/* Coast Racer: one frame, four landscapes. The chosen one opens, the rest fold to slivers. */
-{
-  const road = document.getElementById('road');
-  const shots = [...road.children];
-  const stops = [...document.querySelectorAll('.stops button')];
-  const FOLD = 4; // width of a folded landscape, in percent
-  let held = -1;
-  const show = n => {
-    let x = 0;
-    shots.forEach((img, i) => {
-      const w = n < 0 ? 100 / shots.length : i === n ? 100 - FOLD * (shots.length - 1) : FOLD;
-      img.style.clipPath = `inset(0 ${100 - x - w}% 0 ${x}%)`;
-      x += w;
-    });
-    stops.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
-  };
-  const under = e => {
-    const r = road.getBoundingClientRect();
-    return Math.min(shots.length - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * shots.length)));
-  };
-  road.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') show(under(e)); });
-  road.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(held); });
-  const hold = n => { held = held === n ? -1 : n; show(held); };
-  road.addEventListener('click', e => hold(under(e)));
-  stops.forEach((b, i) => b.addEventListener('click', () => hold(i)));
-  show(-1);
-}
-
 /* Larger screenshots */
 {
   const $ = id => document.getElementById(id), box = $('box');
@@ -42,7 +14,7 @@
     const img = b.firstElementChild;
     b.setAttribute('aria-label', 'Enlarge: ' + img.alt);
     b.addEventListener('click', () => {
-      set = [...b.closest('section').querySelectorAll('.shot img')];
+      set = [...b.closest('.game, .smalls').querySelectorAll('.shot img')];
       show(set.indexOf(img));
     });
   });
@@ -54,4 +26,14 @@
     if (e.key === 'ArrowRight') show(at + 1);
     if (e.key === 'ArrowLeft') show(at - 1);
   });
+}
+
+/* Mark the game you are looking at in the bar */
+{
+  const links = [...document.querySelectorAll('.bar div a')];
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    const a = links.find(l => l.hash === '#' + e.target.id);
+    if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  document.querySelectorAll('.game, .small').forEach(s => seen.observe(s));
 }

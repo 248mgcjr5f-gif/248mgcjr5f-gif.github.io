@@ -6,12 +6,10 @@ A plain website without a build step: `index.html`, `style.css`, `site.js`, `img
 
 ## Adding a game
 
-Copy a `<section>` in `index.html`, give it its own `id`, add that `id` to the list of names on the cover, and give the section its own background colour in `style.css`. Smaller games use `class="small"`. Leave out the `play` link to show a game as a preview. Images go in `img/` as `.webp`.
-
-Buttons with `class="shot"` open the screenshot large. The Coast Racer frame with four landscapes is in `site.js`; it needs screenshots with the car in the same spot.
+Copy a `<section class="game">` in `index.html` and give it its own `id`. Every main game has the same parts in the same order: name, text and play link, three facts, one large screenshot, three small ones. Smaller games use `<section class="small">` with one screenshot. Add the `id` to the bar at the top. Use `<p class="wait">` instead of the play link for a game that can't be played yet. Images go in `img/` as `.webp`, 16:9.
 
 ## Copies of the games
 
 `pip/index.html` is a copy of `ios/TellenMetPip/Web/index.html` from the TellenMetPip repository. `fjordkrim/`, `sandcity/` and `plastic-peloton/` are copies of the playable files from their own repositories. Copy them again after changing a game.
 
-Cover art: `fjordkrim/art/kade_l.webp` and `kade_p.webp`, with the sky left open. Fonts: Special Gothic and Special Gothic Expanded One (SIL Open Font License).
+Fonts: Special Gothic and Special Gothic Expanded One (SIL Open Font License).
