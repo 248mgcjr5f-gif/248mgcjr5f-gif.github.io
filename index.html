@@ -67,10 +67,9 @@ h1{font:400 clamp(32px,5vw,52px)/1.05 "Dela Gothic One",Impact,sans-serif}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.act span{font-size:16px;max-width:36ch;line-height:1.35}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .shots button{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;aspect-ratio:16/9;border-radius:4px}
-.big{grid-column:1/-1;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:4px;display:block}
-.big .go{position:absolute;left:50%;top:50%;translate:-50% -50%;min-height:68px;font-size:24px;padding:0 34px 0 30px;white-space:nowrap;box-shadow:0 10px 30px #0008}.big:hover .go{transform:scale(1.06)}
+.shots button:first-child{grid-column:1/-1}
 .shots img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.shots button:hover img,.big:hover img{transform:scale(1.03)}
+.shots button:hover img{transform:scale(1.03)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin:30px 0 0}
 .facts dt{font:400 clamp(24px,2.6vw,34px)/1.1 var(--f);color:var(--b);font-style:var(--fs,normal);font-weight:var(--fw,400)}
 .facts dd{margin:6px 0 0;max-width:38ch}
@@ -104,7 +103,7 @@ dialog p{text-align:center;padding:12px 0}
  .head{grid-template-columns:minmax(0,1fr)}
  .facts{grid-template-columns:minmax(0,1fr)}
  .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .big .go{min-height:54px;font-size:18px;padding:0 24px 0 20px}.shots button:last-child{grid-column:1/-1}
+.shots button:last-child{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
@@ -154,7 +153,7 @@ const $ = i => document.getElementById(i), link = 'target="_blank" rel="noopener
 $('stage').innerHTML = GAMES.map(g => `<a class="pane" href="#${g.id}" aria-label="Go to ${g.name}" style="--c:${g.c};--b:${g.b};--bt:${g.bt};--pos:${g.pos}"><img src="img/${g.hero}.webp" alt=""><div>${g.logo}<span class="line">${g.line}</span><span class="more">Take a look<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></span></div></a>`).join('');
 $('worlds').innerHTML = GAMES.map((g, n) => `<section class="world" id="${g.id}" aria-label="${g.name}" style="--b:${g.b};--bt:${g.bt};--f:${g.f};${g.extra || ''}"><div class="in">
   <div class="head"><h2 aria-label="${g.name}">${g.logo}</h2><div><p>${g.text}</p><div class="act"><a class="go" href="${g.url}" ${link} aria-label="Play ${g.name}">Play now</a><span>${g.note}</span></div></div></div>
-  <div class="shots"><a class="big" href="${g.url}" ${link} aria-label="Play ${g.name}"><img src="img/${g.shots[0][0]}.webp" alt="${g.shots[0][1]}" ${n ? 'loading="lazy"' : ''}><span class="go">Play ${g.name}</span></a>${g.shots.map((s, i) => !i ? '' : `<button type="button" data-g="${n}" data-i="${i}" aria-label="Enlarge: ${s[1]}"><img src="img/${s[0]}.webp" alt="${s[1]}" ${n ? 'loading="lazy"' : ''}></button>`).join('')}</div>
+  <div class="shots">${g.shots.map((s, i) => `<button type="button" data-g="${n}" data-i="${i}" aria-label="Enlarge: ${s[1]}"><img src="img/${s[0]}.webp" alt="${s[1]}" ${n ? 'loading="lazy"' : ''}></button>`).join('')}</div>
   <dl class="facts">${g.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl></div>
   ${g.edge ? `<svg class="edge" viewBox="0 0 1300 150" preserveAspectRatio="none" aria-hidden="true">${g.edge}</svg>` : ''}</section>`).join('');
 
