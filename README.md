@@ -11,3 +11,5 @@ Add a block to the `GAMES` list in `index.html` (name, link, colours, texts, scr
 Smaller games go in the `SMALL` list and appear side by side at the bottom.
 
 `pip/index.html` is a copy of `ios/TellenMetPip/Web/index.html` from the TellenMetPip repository. Copy it again after changing the game.
+
+`fjordkrim/`, `sandcity/` and `plastic-peloton/` are copies of the playable files from the FjordKrim, SandCity and plastic-peloton repositories. Copy them again after changing a game.
