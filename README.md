@@ -1,9 +1,11 @@
 # Anthony's games
 
-One-page site with Coast Racer, FjordKrim, Bunkered and a preview of Ironshore: https://248mgcjr5f-gif.github.io/
+One-page site with Coast Racer, FjordKrim, Bunkered a preview of Ironshore, and the smaller games Sand City and Plastic Peloton: https://248mgcjr5f-gif.github.io/
 
 A plain website without a build step: `index.html` and the `img/` folder. Every push to `main` goes live by itself.
 
 ## Adding a game
 
 Add a block to the `GAMES` list in `index.html` (name, link, colours, texts, screenshots) and put its images in `img/` as `.webp`. The first screenshot is the large one. Leave `url` empty to show a game as a preview without a play button.
+
+Smaller games go in the `SMALL` list and appear side by side at the bottom.

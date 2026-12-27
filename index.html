@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <title>Anthony's games</title>
-<meta name="claude:search" content="A one-page site with three homemade browser games: Coast Racer, FjordKrim and Bunkered, plus a preview of the strategy game Ironshore. It opens on slanted panels, like an arcade character select, that lead down to each game. Every game has its own world with screenshots and a short description; the finished ones have a play button. Also known as a game portfolio or launcher.">
-<meta name="description" content="Coast Racer, FjordKrim and Bunkered: three homemade games you can play right in your browser. Plus a first look at Ironshore.">
+<meta name="claude:search" content="A one-page site with three homemade browser games: Coast Racer, FjordKrim and Bunkered, plus a preview of the strategy game Ironshore and two smaller games, Sand City and Plastic Peloton. It opens on slanted panels, like an arcade character select, that lead down to each game. Every game has its own world with screenshots and a short description; the finished ones have a play button. Also known as a game portfolio or launcher.">
+<meta name="description" content="Coast Racer, FjordKrim and Bunkered: homemade games you can play right in your browser. Plus Sand City, Plastic Peloton and a first look at Ironshore.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Anthony's games">
-<meta property="og:description" content="Three homemade games you can play right in your browser.">
+<meta property="og:description" content="Homemade games you can play right in your browser.">
 <meta property="og:image" content="https://248mgcjr5f-gif.github.io/img/coast-2.webp">
 <meta property="og:url" content="https://248mgcjr5f-gif.github.io/">
 <meta name="theme-color" content="#0f0b14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff4f6d'/%3E%3Cpath d='M11 7l14 9-14 9z' fill='%23fff3df'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Bungee&family=Caprasimo&family=Dela+Gothic+One&family=Figtree:wght@500;700;800&family=Mr+Dafoe&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Bungee&family=Caprasimo&family=Dela+Gothic+One&family=Figtree:wght@500;700;800&family=Mr+Dafoe&family=Russo+One&family=Yellowtail&family=Bowlby+One&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#0f0b14;--cream:#fff3df;--gut:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
@@ -46,17 +46,18 @@ h1{font:400 clamp(32px,5vw,52px)/1.05 "Dela Gothic One",Impact,sans-serif}
 .pane:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--k)) 100%,0 100%)}
 .pane:last-child{clip-path:polygon(var(--k) 0,100% 0,100% 100%,0 100%)}
 .pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.pane::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,var(--c) 96%)}
-.pane div{position:absolute;z-index:1;left:calc(var(--k)*.55 + 22px);right:calc(var(--k) + 8px);bottom:30px;display:grid;gap:12px;justify-items:start}
-.pane .logo{font-size:clamp(44px,5.6vw,88px)}.pane .l-coast{font-size:clamp(40px,4.7vw,76px)}.pane .l-fjord{font-size:clamp(34px,3.9vw,62px)}.pane .l-bunker{font-size:clamp(28px,3.2vw,52px)}.pane .l-iron{font-size:clamp(34px,4.1vw,66px)}
-.pane .line{font-size:17px;line-height:1.35;max-width:26ch;text-shadow:0 1px 6px #000a}
+.pane::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,var(--c) 104%)}
+.pane div{position:absolute;z-index:1;left:calc(var(--k)*.55 + 22px);right:calc(var(--k) + 8px);bottom:26px;display:grid;gap:8px;justify-items:start}
+.pane .logo{font-size:clamp(28px,2.7vw,40px);text-shadow:0 1px 8px #000a}.pane .logo *,.pane .logo{color:var(--cream)}
+.pane .l-coast b{background:none;padding:0}.pane .l-coast i{text-shadow:none}.pane .l-fjord{font-size:clamp(22px,2vw,30px)}.pane .l-bunker{font-size:clamp(25px,2.4vw,36px)}
+.pane .line{font-size:16px;line-height:1.35;max-width:26ch;text-shadow:0 1px 6px #000a}
 .pane.on{flex-grow:1.55}.pane.on img{transform:scale(1.05)}
 .go{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px 0 22px;font-weight:800;font-size:19px;text-decoration:none;color:var(--bt);background:var(--b);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .15s}
 .soon{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border:2px dashed var(--b);color:var(--b);font-weight:800;font-size:18px}
 .go::before{content:"";width:13px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .go:hover{transform:translateX(6px)}
 .pane:focus-visible{outline:0}.pane:focus-visible .more{outline:3px solid #fff;outline-offset:6px}
-.more{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:19px;color:var(--b)}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--b)}
 .more svg,.cue svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .pane.on .more svg,.cue svg{animation:hop 1.5s ease-in-out infinite}@keyframes hop{50%{transform:translateY(6px)}}
 .cue{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:12px var(--gut) 16px;font-weight:800;font-size:20px;text-decoration:none;background:#150d42}
@@ -82,9 +83,20 @@ h1{font:400 clamp(32px,5vw,52px)/1.05 "Dela Gothic One",Impact,sans-serif}
 #bunkered{--bg:linear-gradient(#2a1710,#140c08 40%,#0d0a08)}
 #ironshore{--bg:linear-gradient(#4a4430,#2b291d 45%,#15150f);padding-bottom:clamp(56px,8vw,110px)}
 
-footer{background:#f0a63c;color:#1a0f08;padding:34px var(--gut)}
+#ironshore{padding-bottom:clamp(90px,13vw,190px)}
+#more{--bg:#f7d98b;color:#3b2340;padding-block:clamp(48px,6vw,84px) clamp(56px,7vw,96px)}
+#more h2{font:400 clamp(28px,3.4vw,42px)/1.1 "Dela Gothic One",Impact,sans-serif;margin-bottom:28px}
+#small{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,4vw,56px)}
+#small button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;aspect-ratio:16/9;border-radius:4px}
+#small img{width:100%;height:100%;object-fit:cover;transition:transform .5s}#small button:hover img{transform:scale(1.03)}
+#small h3{margin:20px 0 10px;font-weight:400;font-size:36px}#small p{max-width:52ch;margin-bottom:18px}
+.l-sand{font-family:"Russo One",Impact,sans-serif;line-height:1}.l-sand i{display:inline;font:400 1em/1 Yellowtail,cursive;color:#0b7f8f;margin-left:.2em}
+.l-plastic{font:400 .9em/1.1 "Bowlby One",Impact,sans-serif;color:#1f6b2c}
+#more :focus-visible{outline-color:#3b2340}
+
+footer{background:#3b2340;color:var(--cream);padding:34px var(--gut)}
 footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center}
-footer p{max-width:60ch}footer a{font-weight:800;display:inline-block;padding:10px 0}
+footer p{max-width:60ch}
 
 dialog{border:0;padding:0;background:none;width:min(1400px,96vw);max-width:none;max-height:none;color:inherit}
 dialog::backdrop{background:#0f0b14f0}
@@ -102,10 +114,10 @@ dialog p{text-align:center;padding:12px 0}
  .pane.on{flex-grow:1}
  .pane::after{background:linear-gradient(90deg,var(--c),transparent 78%)}
  .pane div{left:16px;right:16px;bottom:36px;gap:4px}.pane .line{display:none}
- .pane .l-coast{font-size:48px}.pane .l-fjord{font-size:33px}.pane .l-bunker{font-size:40px}.pane .l-iron{font-size:48px}
+ .pane .logo{font-size:32px}.pane .l-fjord{font-size:24px}.pane .l-bunker{font-size:29px}
  .top{padding-block:20px 16px}
  .head{grid-template-columns:minmax(0,1fr)}
- .facts{grid-template-columns:minmax(0,1fr)}
+ .facts,#small{grid-template-columns:minmax(0,1fr)}
  .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .shots button:last-child{grid-column:1/-1}
 }
@@ -114,12 +126,13 @@ dialog p{text-align:center;padding:12px 0}
 </head>
 <body>
 <header class="select">
-  <div class="top"><h1>Anthony’s games</h1><p>Three homemade worlds to play in your browser, and a fourth in the making.</p></div>
+  <div class="top"><h1>Anthony’s games</h1><p>Homemade worlds, big and small. Play them right in your browser.</p></div>
   <nav class="stage" id="stage" aria-label="Games"></nav>
   <a class="cue" href="#coast-racer">Scroll down and step inside<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></a>
 </header>
 <main id="worlds"></main>
-<footer><div><p>Made by Anthony. All screenshots come from the games themselves.</p><a href="https://github.com/248mgcjr5f-gif">More on GitHub</a></div></footer>
+<section class="world" id="more" aria-label="Smaller games"><div class="in"><h2>Smaller games</h2><div id="small"></div></div></section>
+<footer><div><p>Made by Anthony. All screenshots come from the games themselves.</p></div></footer>
 <dialog id="box" aria-label="Screenshot"><img id="boxImg" alt=""><p id="boxTxt"></p><div class="ctl"><button type="button" id="prev">Previous</button><button type="button" id="shut">Close</button><button type="button" id="next">Next</button></div></dialog>
 <script>
 {
@@ -160,7 +173,16 @@ const GAMES = [
     note: 'A first look. Not playable here yet, and things may still change.',
     shots: [['iron-1', 'Tanks holding the line'], ['iron-2', 'A European base on the coast'], ['iron-3', 'Desert'], ['iron-4', 'Winter']],
     facts: [['Six nations', 'European Union, Russia, China, United States, India and Japan, each with signature units.'], ['Living maps', 'Coast, desert, winter, tundra and an abandoned city, with bridges you can destroy.'], ['Take cover', 'Send infantry into houses and engineers to the oil derricks.']],
-    edge: '' }
+    edge: '<path fill="#f7d98b" d="M0 150V92q170-52 380-16t420-6 500 20V150z"/>' }
+];
+/* Smaller games, shown side by side at the bottom. */
+const SMALL = [
+  { name: 'Sand City: Very Tide', logo: '<span class="logo l-sand">Sand City <i>Very Tide</i></span>', url: 'https://claude.ai/artifact/23fAbxkmXJvfHQ8dR7LBQ4', b: '#3b2340', bt: '#ffd23f',
+    text: 'Build a sand castle and defend it against the tide, and against everything that crawls out of the sea. From crabs and gulls to a kraken.', note: 'In English and Dutch.',
+    shots: [['sand-1', 'A proud castle, before the tide'], ['sand-2', 'Building time on the beach']] },
+  { name: 'Plastic Peloton', logo: '<span class="logo l-plastic">Plastic Peloton</span>', url: 'https://claude.ai/artifact/CyJ3vkiviS8bCP9iAcmdCR', b: '#c0281c', bt: '#fff3df',
+    text: 'Turn-based tactics with plastic toy soldiers in a child\'s bedroom. Two armies of eight, three battlefields, against the computer or a friend on the same screen.', note: 'Dutch only.',
+    shots: [['plastic-1', 'Saturday morning on the play rug'], ['plastic-2', 'After bedtime']] }
 ];
 const $ = i => document.getElementById(i), link = 'target="_blank" rel="noopener"';
 $('stage').innerHTML = GAMES.map(g => `<a class="pane" href="#${g.id}" aria-label="Go to ${g.name}" style="--c:${g.c};--b:${g.b};--bt:${g.bt};--pos:${g.pos}"><img src="img/${g.hero}.webp" alt=""><div>${g.logo}<span class="line">${g.line}</span><span class="more">${g.url ? 'Take a look' : 'Sneak peek'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></span></div></a>`).join('');
@@ -170,6 +192,8 @@ $('worlds').innerHTML = GAMES.map((g, n) => `<section class="world" id="${g.id}"
   <dl class="facts">${g.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl></div>
   ${g.edge ? `<svg class="edge" viewBox="0 0 1300 150" preserveAspectRatio="none" aria-hidden="true">${g.edge}</svg>` : ''}</section>`).join('');
 
+$('small').innerHTML = SMALL.map((g, n) => `<article style="--b:${g.b};--bt:${g.bt}"><button type="button" data-g="${GAMES.length + n}" data-i="0" aria-label="Enlarge: ${g.shots[0][1]}"><img src="img/${g.shots[0][0]}.webp" alt="${g.shots[0][1]}" loading="lazy"></button><h3 aria-label="${g.name}">${g.logo}</h3><p>${g.text}</p><div class="act"><a class="go" href="${g.url}" ${link} aria-label="Play ${g.name}">Play now</a><span class="note">${g.note}</span></div></article>`).join('');
+
 /* opening screen */
 const panes = [...document.querySelectorAll('.pane')]; let at = 0;
 const pick = n => { at = (n + panes.length) % panes.length; panes.forEach((p, i) => p.classList.toggle('on', i === at)); };
@@ -177,9 +201,9 @@ panes.forEach((p, i) => { p.addEventListener('pointerenter', () => pick(i)); p.a
 pick(0);
 
 /* large screenshots */
-const box = $('box'); let g = 0, i = 0;
-const show = (a, b) => { g = a; const s = GAMES[g].shots; i = (b + s.length) % s.length; $('boxImg').src = `img/${s[i][0]}.webp`; $('boxImg').alt = s[i][1]; $('boxTxt').textContent = `${GAMES[g].name}: ${s[i][1]}`; if (!box.open) box.showModal(); };
-$('worlds').addEventListener('click', e => { const b = e.target.closest('.shots button'); if (b) show(+b.dataset.g, +b.dataset.i); });
+const ALL = [...GAMES, ...SMALL], box = $('box'); let g = 0, i = 0;
+const show = (a, b) => { g = a; const s = ALL[g].shots; i = (b + s.length) % s.length; $('boxImg').src = `img/${s[i][0]}.webp`; $('boxImg').alt = s[i][1]; $('boxTxt').textContent = `${ALL[g].name}: ${s[i][1]}`; if (!box.open) box.showModal(); };
+for (const w of ['worlds', 'small']) $(w).addEventListener('click', e => { const b = e.target.closest('button[data-g]'); if (b) show(+b.dataset.g, +b.dataset.i); });
 $('prev').onclick = () => show(g, i - 1); $('next').onclick = () => show(g, i + 1); $('shut').onclick = () => box.close();
 box.addEventListener('click', e => { if (e.target === box) box.close(); });
 addEventListener('keydown', e => {
