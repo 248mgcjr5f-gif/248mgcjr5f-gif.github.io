@@ -1,6 +1,6 @@
 # Anthony's games
 
-One-page site with Coast Racer, FjordKrim, Bunkered a preview of Ironshore, and the smaller games Sand City and Plastic Peloton: https://248mgcjr5f-gif.github.io/
+One-page site with Coast Racer, FjordKrim, Bunkered a preview of Ironshore, and the smaller games Sand City, Plastic Peloton and Tellen met Pip: https://248mgcjr5f-gif.github.io/
 
 A plain website without a build step: `index.html` and the `img/` folder. Every push to `main` goes live by itself.
 
