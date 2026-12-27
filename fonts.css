@@ -1,0 +1,77 @@
+@font-face {
+  font-family: "Lilita One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/lilita-one-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Racing Sans One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/racing-sans-one-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bangers";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/bangers-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Black Ops One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/black-ops-one-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Saira Stencil One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/saira-stencil-one-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Chango";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/chango-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bowlby One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/bowlby-one-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/fredoka-700-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/rubik-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/rubik-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/rubik-latin.woff2") format("woff2");
+}

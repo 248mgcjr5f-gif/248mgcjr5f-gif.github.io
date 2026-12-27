@@ -1,71 +1,85 @@
-/* First screen: pick a game, see it on the big screen */
-{
-  const screen = document.getElementById('screen'), name = document.getElementById('picked');
-  const shots = [...screen.querySelectorAll('img')], picks = [...document.querySelectorAll('#picks button')];
-  const show = n => {
-    if (shots[n].classList.contains('is-on')) return;
-    shots.forEach((img, i) => img.classList.toggle('is-on', i === n));
-    picks.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
-    screen.href = picks[n].dataset.to;
-    screen.setAttribute('aria-label', 'Go to ' + picks[n].dataset.name);
-    name.textContent = picks[n].dataset.name;
-  };
-  picks.forEach((b, i) => {
-    b.addEventListener('click', () => show(i));
-    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(i); });
-    b.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      const n = (i + d + picks.length) % picks.length;
-      picks[n].focus(); show(n);
-    });
-  });
-}
+// The cabinet: scrolling moves through the games, the joystick and the seven buttons do the same.
+const $ = i => document.getElementById(i), root = document.documentElement.style, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const list = $('games'), games = [...list.children], picks = [...document.querySelectorAll('.pick')], stick = document.querySelector('.stick');
+const N = games.length; let at = -1, goal = 0;
 
-/* The large screenshots switch on like an old screen, once */
-{
-  const io = new IntersectionObserver(list => list.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-  }), { threshold: .2 });
-  document.querySelectorAll('[data-power]').forEach(el => io.observe(el));
-}
+// Artwork sits behind the text and moves slower than it.
+$('art').innerHTML = games.map(g => `<div><i style="${['--p', '--pm', '--z'].map(v => g.style.getPropertyValue(v) && `${v}:${g.style.getPropertyValue(v)}`).filter(Boolean).join(';')}"></i></div>`).join('');
+const art = [...$('art').children], load = i => { const g = games[i]; if (g) art[i].firstChild.style.setProperty('--i', g.style.getPropertyValue('--i')); };
 
-/* Larger screenshots */
-{
-  const $ = id => document.getElementById(id), box = $('box');
-  let set = [], at = 0;
-  const show = n => {
-    at = (n + set.length) % set.length;
-    const img = set[at];
-    $('boxImg').src = img.currentSrc || img.src;
-    $('boxImg').alt = img.alt;
-    $('boxTxt').textContent = img.alt;
-    if (!box.open) box.showModal();
-  };
-  document.querySelectorAll('.shot').forEach(b => {
-    const img = b.firstElementChild;
-    b.setAttribute('aria-label', 'Enlarge: ' + img.alt);
-    b.addEventListener('click', () => {
-      set = [...b.closest('.game, .smalls').querySelectorAll('.shot img')];
-      show(set.indexOf(img));
-    });
-  });
-  $('prev').onclick = () => show(at - 1);
-  $('next').onclick = () => show(at + 1);
-  $('shut').onclick = () => box.close();
-  box.addEventListener('click', e => { if (e.target === box) box.close(); });
-  box.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') show(at + 1);
-    if (e.key === 'ArrowLeft') show(at - 1);
-  });
-}
+// Sound is off until someone turns it on.
+let ac, on = false;
+const tone = (f, t = 0, l = .09) => { if (!on) return; const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + t; o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(.035, n); g.gain.exponentialRampToValueAtTime(.0001, n + l); o.connect(g).connect(ac.destination); o.start(n); o.stop(n + l); };
+$('snd').onclick = () => { on = !on; ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); $('snd').textContent = on ? 'Sound on' : 'Sound off'; $('snd').setAttribute('aria-pressed', on); tone(660); tone(990, .08); };
 
-/* Mark the game you are looking at in the bar */
-{
-  const links = [...document.querySelectorAll('.bar__links a')];
-  const seen = new IntersectionObserver(list => list.forEach(e => {
-    const a = links.find(l => l.hash === '#' + e.target.id);
-    if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-  }), { rootMargin: '-45% 0px -54% 0px' });
-  document.querySelectorAll('.game, .small').forEach(s => seen.observe(s));
+function arrive(i) {
+  if (i === at) return; const first = at < 0; at = i; const g = games[i], d = g.dataset;
+  root.setProperty('--body', d.body); root.setProperty('--one', d.one); root.setProperty('--two', d.two);
+  picks.forEach((p, k) => k === i - 1 ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current'));
+  [i, i + 1, i - 1].forEach(load); weather(d.air); stick.setAttribute('aria-label', i === N - 1 ? 'Back to the start' : 'Next game');
+  if (!first) { tone(330 + i * 55); history.replaceState(null, '', i ? '#' + g.id : location.pathname + location.search); }
 }
+function place() {
+  const y = list.scrollTop, h = list.clientHeight; let best = 0;
+  games.forEach((g, i) => { const a = g.offsetTop - y, b = a + g.offsetHeight; // art fills the screen while its game does
+    const s = a > 0 ? Math.min(1, a / h) : b < h ? Math.max(-1, (b - h) / h) : 0;
+    art[i].style.visibility = Math.abs(s) < 1 ? 'visible' : 'hidden'; art[i].style.transform = `translateY(${s * 100}%)`; art[i].firstChild.style.transform = calm ? '' : `translateY(${s * -45}%)`;
+    if (Math.abs(s) < .5) best = i; });
+  arrive(best);
+}
+let queued = false; list.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; place(); }); } }, { passive: true });
+list.addEventListener('scrollend', () => goal = at);
+let moved = 0;
+function go(i) { goal = (i + N) % N; moved = performance.now(); list.scrollTo({ top: games[goal].offsetTop, behavior: calm ? 'auto' : 'smooth' }); }
+const step = d => { const from = performance.now() - moved < 700 ? goal : at; if (d < 0 && from === 0) return; lean(0, d); go(from + d); };
+
+// Links to a game (deck, sign, start button) scroll the screen instead of the page.
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const i = games.findIndex(g => g.id === a.hash.slice(1)); tone(520); go(i); });
+
+// Wheel and trackpad: one push is one game. A game taller than the screen scrolls normally until its edge.
+let last = 0, power = 0, busy = 0;
+addEventListener('wheel', e => { if ($('box').open || e.ctrlKey) return; const d = e.deltaY || e.deltaX, n = e.timeStamp, g = games[at];
+  const more = d > 0 ? g.offsetTop + g.offsetHeight - list.scrollTop - list.clientHeight : list.scrollTop - g.offsetTop;
+  if (more > 4 && g.offsetHeight > list.clientHeight + 4 && list.contains(e.target)) return;
+  e.preventDefault(); const fresh = n - last > 140 || Math.abs(d) > power * 1.4 + 4; last = n; power = Math.abs(d);
+  if (Math.abs(d) < 3 || n < busy || !fresh) return; busy = n + 420; step(Math.sign(d)); }, { passive: false });
+
+addEventListener('keydown', e => { if ($('box').open || e.metaKey || e.ctrlKey || e.altKey) return;
+  const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, s: 1, d: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1, w: -1, a: -1 }[e.key];
+  if (d) { e.preventDefault(); if (!e.repeat) step(d); } else if (e.key === 'Home') { e.preventDefault(); go(0); } else if (e.key === 'End') { e.preventDefault(); go(N - 1); } });
+
+// Joystick: pull it up, down, left or right. A plain click goes to the next game.
+let back; function lean(x, y, hold) { stick.style.setProperty('--rx', x * 26 + 'deg'); stick.style.setProperty('--ry', 1 - y * .3); clearTimeout(back); if (!hold) back = setTimeout(() => { stick.style.removeProperty('--rx'); stick.style.removeProperty('--ry'); }, 170); }
+let grab = null, pulled = false;
+stick.addEventListener('pointerdown', e => { grab = [e.clientX, e.clientY]; pulled = false; stick.setPointerCapture(e.pointerId); });
+stick.addEventListener('pointermove', e => { if (!grab) return; const lim = v => Math.max(-1, Math.min(1, v / 40)), x = lim(e.clientX - grab[0]), y = lim(e.clientY - grab[1]); const big = Math.abs(x) > Math.abs(y) ? x : y;
+  if (Math.abs(big) > .55 && !pulled) { pulled = true; step(Math.sign(big)); } if (Math.abs(big) < .3 && pulled && performance.now() - moved > 250) pulled = false; lean(x, y, true); });
+const drop = () => { grab = null; lean(0, 0); }; stick.addEventListener('pointerup', drop); stick.addEventListener('pointercancel', drop);
+stick.addEventListener('click', () => { if (!pulled) step(1); pulled = false; });
+
+// Gamepad: stick or d-pad to move, first button to play.
+let pad = {}; function gamepad() { const g = [...(navigator.getGamepads?.() || [])].find(Boolean); if (!g || $('box').open) return;
+  const n = { up: g.buttons[12]?.pressed || g.buttons[14]?.pressed || g.axes[1] < -.6 || g.axes[0] < -.6, down: g.buttons[13]?.pressed || g.buttons[15]?.pressed || g.axes[1] > .6 || g.axes[0] > .6, a: g.buttons[0]?.pressed };
+  if (n.up && !pad.up) step(-1); if (n.down && !pad.down) step(1); if (n.a && !pad.a) { const p = games[at].querySelector('.play'); if (p) at ? location.assign(p.href) : go(1); } pad = n; }
+
+// Screenshots
+let shots = [], J = 0; const show = () => { const i = shots[J]; $('big').src = i.src; $('big').alt = $('cap').textContent = i.alt; }, turn = d => { J = (J + d + shots.length) % shots.length; show(); };
+list.addEventListener('click', e => { const b = e.target.closest('.shots button'); if (!b) return; shots = [...b.parentElement.querySelectorAll('img')]; J = shots.indexOf(b.firstElementChild); show(); $('box').showModal(); tone(700); });
+$('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1); $('shut').onclick = () => $('box').close(); $('box').onclick = e => { if (e.target === $('box')) $('box').close(); }; $('box').onkeydown = e => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); };
+
+// Weather on the screen: rain in Norway, ash over the bunker, stars for Pip.
+const cv = $('air'), x = cv.getContext('2d'); let W = 0, H = 0, bits = [], kind = '';
+function weather(k) { kind = k; bits = Array.from({ length: { rain: 100, ash: 55, dust: 40, spark: 28, star: 20 }[k] }, () => ({ x: Math.random() * W, y: Math.random() * H, z: .4 + Math.random() * .9, p: Math.random() * 6.3 })); }
+function fit() { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); if (kind) weather(kind); if (at >= 0) list.scrollTo({ top: games[at].offsetTop, behavior: 'instant' }); place(); }
+let t0 = 0; function draw(n) {
+  const dt = Math.min(.05, (n - t0) / 1000), t = n / 1000; t0 = n; gamepad(); x.clearRect(0, 0, W, H);
+  for (const b of bits) {
+    if (kind === 'rain') { b.y += dt * 800 * b.z; b.x -= dt * 110 * b.z; x.strokeStyle = `rgba(190,210,255,${.32 * b.z})`; x.lineWidth = 1.3; x.beginPath(); x.moveTo(b.x, b.y); x.lineTo(b.x + 3, b.y - 20 * b.z); x.stroke(); }
+    else if (kind === 'star') { b.y -= dt * 30 * b.z; x.save(); x.translate(b.x, b.y); x.rotate(t * .6 + b.p); x.fillStyle = `rgba(255,221,90,${.55 + .4 * Math.sin(t * 2 + b.p)})`; x.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, r = (i % 2 ? 3.6 : 8) * b.z; x.lineTo(Math.sin(a) * r, -Math.cos(a) * r); } x.fill(); x.restore(); }
+    else { const ash = kind === 'ash'; b.y += dt * (ash ? 30 : -13) * b.z; b.x += (Math.sin(t * .7 + b.p) * 14 + (ash ? 18 : 6)) * dt; x.fillStyle = `rgba(${{ ash: '255,190,130', dust: '255,236,200', spark: '255,255,255' }[kind]},${Math.max(0, .3 + .35 * Math.sin(t * 1.6 + b.p))})`; x.beginPath(); x.arc(b.x, b.y, 2.1 * b.z, 0, 7); x.fill(); }
+    if (b.y > H + 25) b.y = -15; if (b.y < -25) b.y = H + 15; if (b.x > W + 15) b.x = -10; if (b.x < -15) b.x = W + 10;
+  }
+  requestAnimationFrame(draw);
+}
+const jump = () => { const i = games.findIndex(g => '#' + g.id === location.hash); if (i >= 0) { goal = i; list.scrollTo({ top: games[i].offsetTop, behavior: 'instant' }); } };
+jump(); fit(); new ResizeObserver(fit).observe(list); addEventListener('hashchange', jump); if (!calm) requestAnimationFrame(draw);
