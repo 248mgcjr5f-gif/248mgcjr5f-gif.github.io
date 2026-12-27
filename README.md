@@ -9,3 +9,5 @@ A plain website without a build step: `index.html` and the `img/` folder. Every 
 Add a block to the `GAMES` list in `index.html` (name, link, colours, texts, screenshots) and put its images in `img/` as `.webp`. The first screenshot is the large one. Leave `url` empty to show a game as a preview without a play button.
 
 Smaller games go in the `SMALL` list and appear side by side at the bottom.
+
+`pip/index.html` is a copy of `ios/TellenMetPip/Web/index.html` from the TellenMetPip repository. Copy it again after changing the game.
