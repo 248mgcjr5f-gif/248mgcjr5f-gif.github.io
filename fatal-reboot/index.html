@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fatal Reboot</title>
+<meta name="description" content="Fatal Reboot, a 1 vs 1 fighting game in the browser. Twelve IT people, six arenas, and nobody from support is coming.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@500;700&family=Dela+Gothic+One&family=Martian+Mono:wdth,wght@75..112.5,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+
+<main id="title" class="screen">
+  <canvas id="poster" role="img" aria-label="Linh Tran the System Engineer swings a glowing blade server at Victor Sterling the CEO, in a boardroom high above the city at night"></canvas>
+  <div class="lead">
+    <h1><span class="sr">Fatal Reboot</span>
+      <svg viewBox="-14 -10 560 238" aria-hidden="true">
+        <defs><g id="wm" fill-rule="evenodd"><g fill="#fff"><path transform="translate(0 0)" d="M0 0H80V26H26V42H66V66H26V100H0Z"/><path transform="translate(88 0)" d="M0 100V18L18 0H62L80 18V100H54V70H26V100ZM26 46H54V26H26Z"/><path transform="translate(176 0)" d="M0 0H80V26H53V100H27V26H0Z"/><path transform="translate(264 0)" d="M0 100V18L18 0H62L80 18V100H54V70H26V100ZM26 46H54V26H26Z"/><path transform="translate(352 0)" d="M0 0H26V74H76V100H0Z"/><path transform="translate(0 118)" d="M0 0H62L80 18V48L68 59L82 100H54L42 66H26V100H0ZM26 24V44H54V24Z"/><path transform="translate(88 118)" d="M0 0H76V26H26V38H64V62H26V74H76V100H0Z"/><path transform="translate(172 118)" d="M0 0H62L78 16V40L68 50L80 60V84L64 100H0ZM26 22V39H52V22ZM26 60V78H54V60Z"/><path transform="translate(260 118)" d="M28 3L0 28V82L18 100H70L88 82V28L60 3V34L62 40V74H26V40L28 34Z"/><path transform="translate(356 118)" d="M28 3L0 28V82L18 100H70L88 82V28L60 3V34L62 40V74H26V40L28 34Z"/><path transform="translate(452 118)" d="M0 0H80V26H53V100H27V26H0Z"/></g><g class="pw"><path transform="translate(260 118)" d="M36 -9H52V52H36Z"/><path transform="translate(356 118)" d="M36 -9H52V52H36Z"/></g></g>
+          <clipPath id="c0"><path d="M-40 -20H700V31H-40ZM-40 47H700V139H-40ZM-40 152H700V188H-40ZM-40 200H700V240H-40Z"/></clipPath><clipPath id="c1"><path d="M-40 31H700V47H-40Z"/></clipPath><clipPath id="c2"><path d="M-40 139H700V152H-40Z"/></clipPath><clipPath id="c3"><path d="M-40 188H700V200H-40Z"/></clipPath></defs>
+        <g clip-path="url(#c0)"><use href="#wm"/></g><g clip-path="url(#c1)"><use class="g1" href="#wm" x="6"/></g><g clip-path="url(#c2)"><use class="g2" href="#wm" x="-9"/></g><g clip-path="url(#c3)"><use class="g3" href="#wm" x="9"/></g>
+      </svg></h1>
+    <p>Your office ran into a problem and needs to fight it out.</p>
+    <nav id="menu" aria-label="Game modes">
+      <button data-mode="arcade"><b>Arcade</b><small>Beat all eleven colleagues</small></button>
+      <button data-mode="cpu"><b>Versus computer</b><small>One match, your rules</small></button>
+      <button data-mode="duo"><b>Two players</b><small>One keyboard or two gamepads</small></button>
+      <button data-mode="train"><b>Training</b><small>No clock, no consequences</small></button>
+      <button data-mode="help"><b>Controls</b><small>See and change the keys</small></button>
+    </nav>
+  </div>
+</main>
+
+<main id="select" class="screen" hidden>
+  <header><button data-back class="plain">Back</button><h2 id="pickwho">Choose your fighter</h2><div id="levels" role="group" aria-label="Difficulty"></div></header>
+  <section class="sheet">
+    <div class="stagebox"><span id="fnick" aria-hidden="true"></span><canvas id="preview" aria-hidden="true"></canvas></div>
+    <div class="who"><h3 id="fname"></h3><p id="frole"></p><p id="fbio"></p><ul id="fstats"></ul><div class="row"><button id="choose" class="main">Choose</button><button id="anyone">Random</button></div></div>
+    <ul id="fmoves" aria-label="Special moves"></ul>
+  </section>
+  <div id="tiles" role="group" aria-label="Fighters"></div>
+</main>
+
+<main id="arena" class="screen" hidden>
+  <header><button data-back class="plain">Back</button><h2>Choose an arena</h2></header>
+  <div id="places"></div>
+</main>
+
+<main id="help" class="screen" hidden>
+  <header><button data-back class="plain">Back</button><h2>Controls</h2></header>
+  <div class="cols">
+    <section><h3>Keys</h3><p>Click a key to change it. When one person plays, both sets work.</p>
+      <table><thead><tr><td></td><th scope="col">Player 1</th><th scope="col">Player 2</th></tr></thead><tbody id="keys"></tbody></table>
+      <button id="resetkeys">Reset keys</button></section>
+    <section><h3>How to fight</h3>
+      <dl>
+        <dt>Block</dt><dd>Hold away from your opponent. Crouch-block low attacks, stand to block jump attacks.</dd>
+        <dt>Dash</dt><dd>Tap left or right twice.</dd>
+        <dt>Specials</dt><dd>Special alone, forward + Special, and down + Special are three different moves.</dd>
+        <dt>Ultimate</dt><dd>Give and take hits to fill the blue meter, then press Ultimate.</dd>
+        <dt>Throw</dt><dd>Light + Heavy together, up close. It beats blocking.</dd>
+        <dt>Launcher</dt><dd>Down + Heavy knocks them into the air. Also stops jump-ins.</dd>
+        <dt>Combo</dt><dd>When a hit lands, press something stronger: Light, Light, Heavy, Special, Ultimate.</dd>
+        <dt>Gamepad</dt><dd>Plug it in and press a button. X and Y attack, A or B is Special, right shoulder is Ultimate.</dd>
+      </dl></section>
+  </div>
+</main>
+
+<main id="fight" class="screen" tabindex="-1" hidden>
+  <canvas id="view" width="1280" height="720" role="img" aria-label="The fight"></canvas>
+  <div class="tools"><button id="pausebtn">Pause</button><button class="mute">Sound on</button></div>
+  <div id="touch"><div id="dpad" aria-hidden="true"><i id="nub"></i></div><div id="acts"><button data-k="L">Light</button><button data-k="H">Heavy</button><button data-k="S">Special</button><button data-k="U">Ultimate</button></div></div>
+  <div id="over" role="dialog" aria-labelledby="overh" hidden><div><h2 id="overh"></h2><div id="overb"></div><div id="overa"></div></div></div>
+</main>
+
+<script src="js/util.js"></script>
+<script src="js/poses.js"></script>
+<script src="js/roster.js"></script>
+<script src="js/arenas.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/moves.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/input.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/main.js"></script>
+<script type="module">import('./js/gfx.js').catch(e => { console.error(e); dispatchEvent(new Event('nogl')); });</script>
+</body>
+</html>
