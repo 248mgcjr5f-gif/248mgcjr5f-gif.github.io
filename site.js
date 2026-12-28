@@ -93,14 +93,14 @@ $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1); $('shut')
 
 // Weather on the screen: rain in Norway, ash over the bunker, stars for Pip.
 const cv = $('air'), x = cv.getContext('2d'); let W = 0, H = 0, bits = [], kind = '';
-function weather(k) { kind = k; bits = Array.from({ length: { rain: 100, ash: 55, dust: 40, spark: 28, star: 20 }[k] }, () => ({ x: Math.random() * W, y: Math.random() * H, z: .4 + Math.random() * .9, p: Math.random() * 6.3 })); }
+function weather(k) { kind = k; bits = Array.from({ length: { rain: 100, ash: 55, dust: 40, spark: 28, star: 20, snow: 55 }[k] }, () => ({ x: Math.random() * W, y: Math.random() * H, z: .4 + Math.random() * .9, p: Math.random() * 6.3 })); }
 function fit() { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); if (kind) weather(kind); if (at >= 0) list.scrollTo({ top: games[at].offsetTop, behavior: 'instant' }); place(); }
 let t0 = 0; function draw(n) {
   const dt = Math.min(.05, (n - t0) / 1000), t = n / 1000; t0 = n; gamepad(); x.clearRect(0, 0, W, H);
   for (const b of bits) {
     if (kind === 'rain') { b.y += dt * 800 * b.z; b.x -= dt * 110 * b.z; x.strokeStyle = `rgba(190,210,255,${.32 * b.z})`; x.lineWidth = 1.3; x.beginPath(); x.moveTo(b.x, b.y); x.lineTo(b.x + 3, b.y - 20 * b.z); x.stroke(); }
     else if (kind === 'star') { b.y -= dt * 30 * b.z; x.save(); x.translate(b.x, b.y); x.rotate(t * .6 + b.p); x.fillStyle = `rgba(255,221,90,${.55 + .4 * Math.sin(t * 2 + b.p)})`; x.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, r = (i % 2 ? 3.6 : 8) * b.z; x.lineTo(Math.sin(a) * r, -Math.cos(a) * r); } x.fill(); x.restore(); }
-    else { const ash = kind === 'ash'; b.y += dt * (ash ? 30 : -13) * b.z; b.x += (Math.sin(t * .7 + b.p) * 14 + (ash ? 18 : 6)) * dt; x.fillStyle = `rgba(${{ ash: '255,190,130', dust: '255,236,200', spark: '255,255,255' }[kind]},${Math.max(0, .3 + .35 * Math.sin(t * 1.6 + b.p))})`; x.beginPath(); x.arc(b.x, b.y, 2.1 * b.z, 0, 7); x.fill(); }
+    else { const ash = kind === 'ash', snow = kind === 'snow'; b.y += dt * (snow ? 75 : ash ? 30 : -13) * b.z; b.x += (Math.sin(t * .7 + b.p) * 14 + (snow ? -40 : ash ? 18 : 6)) * dt; x.fillStyle = `rgba(${{ ash: '255,190,130', dust: '255,236,200', spark: '255,255,255', snow: '255,255,255' }[kind]},${snow ? .75 * b.z : Math.max(0, .3 + .35 * Math.sin(t * 1.6 + b.p))})`; x.beginPath(); x.arc(b.x, b.y, 2.1 * b.z, 0, 7); x.fill(); }
     if (b.y > H + 25) b.y = -15; if (b.y < -25) b.y = H + 15; if (b.x > W + 15) b.x = -10; if (b.x < -15) b.x = W + 10;
   }
   requestAnimationFrame(draw);

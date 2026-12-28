@@ -43,11 +43,11 @@ async function start() {
     const bands = [['#16305f', .13], ['#c32a23', .13], ['#e9b13b', .07]]; let y = CH * .16;
     for (const [f, t] of bands) { x.fillStyle = f; x.fillRect(0, y, CW, CH * t); y += CH * (t + .035); }
     x.save(); x.translate(CW / 2, 0); x.scale(-1, 1); x.restore();
-    let size = CH * .7; x.font = `${size}px "Lilita One"`; let tw = x.measureText('The Portfolio').width; if (tw > CW * .8) { size *= CW * .8 / tw; x.font = `${size}px "Lilita One"`; tw = CW * .8; }
+    let size = CH * .7; x.font = `${size}px "Lilita One"`; let tw = x.measureText('Portfolio Console').width; if (tw > CW * .84) { size *= CW * .84 / tw; x.font = `${size}px "Lilita One"`; tw = CW * .84; }
     x.fillStyle = '#f3e3bf'; const p = size * .34; x.beginPath(); x.moveTo(CW / 2 - tw / 2 - p * 1.5, 0); x.lineTo(CW / 2 + tw / 2 + p * .7, 0); x.lineTo(CW / 2 + tw / 2 + p * 1.5, CH); x.lineTo(CW / 2 - tw / 2 - p * .7, CH); x.fill();
     x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; const ty = CH * .485;
-    x.fillStyle = '#16305f'; x.strokeStyle = '#16305f'; x.lineWidth = size * .13; x.strokeText('The Portfolio', CW / 2 + size * .035, ty + size * .045); x.fillText('The Portfolio', CW / 2 + size * .035, ty + size * .045);
-    x.fillStyle = '#c32a23'; x.fillText('The Portfolio', CW / 2, ty);
+    x.fillStyle = '#16305f'; x.strokeStyle = '#16305f'; x.lineWidth = size * .13; x.strokeText('Portfolio Console', CW / 2 + size * .035, ty + size * .045); x.fillText('Portfolio Console', CW / 2 + size * .035, ty + size * .045);
+    x.fillStyle = '#c32a23'; x.fillText('Portfolio Console', CW / 2, ty);
     // the lamp behind it is brightest in the middle
     x.globalCompositeOperation = 'multiply'; const g = x.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, '#8d8276'); g.addColorStop(.45, '#fff'); g.addColorStop(.6, '#fff'); g.addColorStop(1, '#7d7166'); x.fillStyle = g; x.fillRect(0, 0, CW, CH);
     const e = x.createLinearGradient(0, 0, CW, 0); e.addColorStop(0, '#6e655c'); e.addColorStop(.14, '#fff'); e.addColorStop(.86, '#fff'); e.addColorStop(1, '#6e655c'); x.fillStyle = e; x.fillRect(0, 0, CW, CH);
