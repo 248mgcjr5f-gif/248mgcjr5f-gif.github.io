@@ -4,6 +4,8 @@ One page with seven games by Anthony: https://248mgcjr5f-gif.github.io/
 
 The page is an arcade cabinet. Its screen scrolls through the games; the joystick, the Back and Next buttons, the arrow keys and a gamepad do the same. Start opens the game on screen. `cabinet/cabinet.js` draws the cabinet in 3D (three.js) around the page elements; devices without 3D get the drawn version from `style.css`. A plain website without a build step: `index.html`, `style.css`, `fonts.css`, `site.js`, `img/` and `fonts/`. Every push to `main` goes live by itself.
 
+Every visit starts with the cabinet switching on: nothing shows until the 3D cabinet is ready, then the sign lights up and the picture opens from a dot to a line to the full screen (`boot()` in `site.js`, "first the cabinet" in `style.css`, `signOn` and `tubeOn` in `cabinet/cabinet.js`). If the 3D cabinet takes longer than 9 seconds, the drawn one stands in.
+
 ## Adding a game
 
 1. Copy a `<section class="game">` in `index.html` and give it its own `id`. In `style`: `--i` is the background picture, `--p` its focus point, `--f` the logo font, `--fs` and `--fm` the logo size on a computer and a phone, `--one` and `--two` the accent colours. `data-body` is the light the screen throws on the cabinet, `data-one` and `data-two` repeat the accents, `data-air` picks the weather (`spark`, `rain`, `ash`, `dust` or `star`).

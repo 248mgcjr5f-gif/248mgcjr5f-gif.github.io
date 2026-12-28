@@ -16,6 +16,13 @@ $('snd').onclick = () => { on = !on; ac ??= new (window.AudioContext || window.w
 const state = {}; function deck(o) { Object.assign(state, o); if (window.cabinet) { Object.assign(window.cabinet, state); window.cabinet.draw(); } }
 addEventListener('cabinetready', () => deck({}));
 
+// Nothing shows until the cabinet stands there; then it switches on and the picture tube opens up (.on in style.css, `since` in cabinet.js).
+const html = document.documentElement; let awake = false;
+function boot() { html.classList.remove('on'); void html.offsetWidth; html.classList.add('on'); awake = true; deck({ since: calm ? -1e6 : performance.now() }); }
+addEventListener('cabinetshown', () => { if (!awake) boot(); }); if (html.classList.contains('flat')) boot();
+// On a very slow connection the drawn cabinet stands in; the 3D one takes over when it arrives.
+const standIn = () => { if (awake) return; if (document.hidden) return setTimeout(standIn, 1000); html.classList.add('flat'); boot(); }; setTimeout(standIn, 9000);
+
 function arrive(i) {
   if (i === at) return; const first = at < 0; at = i; const g = games[i], d = g.dataset;
   root.setProperty('--body', d.body); root.setProperty('--one', d.one); root.setProperty('--two', d.two);
@@ -55,13 +62,13 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 
 // Wheel and trackpad: one push is one game. A game taller than the screen scrolls normally until its edge.
 let last = 0, power = 0, busy = 0;
-addEventListener('wheel', e => { if ($('box').open || e.ctrlKey) return; const d = e.deltaY || e.deltaX, n = e.timeStamp, g = games[at];
+addEventListener('wheel', e => { if (!awake || $('box').open || e.ctrlKey) return; const d = e.deltaY || e.deltaX, n = e.timeStamp, g = games[at];
   const more = d > 0 ? g.offsetTop + g.offsetHeight - list.scrollTop - list.clientHeight : list.scrollTop - g.offsetTop;
   if (more > 4 && g.offsetHeight > list.clientHeight + 4 && list.contains(e.target)) return;
   e.preventDefault(); const fresh = n - last > 140 || Math.abs(d) > power * 1.4 + 4; last = n; power = Math.abs(d);
   if (Math.abs(d) < 3 || n < busy || !fresh) return; busy = n + 420; step(Math.sign(d)); }, { passive: false });
 
-addEventListener('keydown', e => { if ($('box').open || e.metaKey || e.ctrlKey || e.altKey) return;
+addEventListener('keydown', e => { if (!awake || $('box').open || e.metaKey || e.ctrlKey || e.altKey) return;
   const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, s: 1, d: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1, w: -1, a: -1 }[e.key];
   if (d) { e.preventDefault(); if (!e.repeat || !at) move(d); } else if (e.key === 'Home') { e.preventDefault(); go(0); } else if (e.key === 'End') { e.preventDefault(); go(N - 1); } });
 
@@ -75,7 +82,7 @@ const drop = () => { grab = null; lean(0, 0); }; stick.addEventListener('pointer
 stick.addEventListener('click', () => { if (!pulled) move(1); pulled = false; });
 
 // Gamepad: stick or d-pad to move, first button to play.
-let pad = {}; function gamepad() { const g = [...(navigator.getGamepads?.() || [])].find(Boolean); if (!g || $('box').open) return;
+let pad = {}; function gamepad() { const g = [...(navigator.getGamepads?.() || [])].find(Boolean); if (!g || !awake || $('box').open) return;
   const n = { up: g.buttons[12]?.pressed || g.buttons[14]?.pressed || g.axes[1] < -.6 || g.axes[0] < -.6, down: g.buttons[13]?.pressed || g.buttons[15]?.pressed || g.axes[1] > .6 || g.axes[0] > .6, a: g.buttons[0]?.pressed };
   if (n.up && !pad.up) move(-1); if (n.down && !pad.down) move(1); if (n.a && !pad.a) { const p = games[at].querySelector('.play'); at && p ? location.assign(p.href) : start(); } pad = n; }
 
@@ -103,4 +110,4 @@ let used = false; for (const e of ['pointerdown', 'wheel', 'keydown', 'touchstar
 const home = () => { if (!used) { goal = 0; list.scrollTo({ top: 0, behavior: 'instant' }); } };
 const linked = games.findIndex(g => '#' + g.id === location.hash); if (linked > 0) mark(linked - 1); if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-home(); fit(); new ResizeObserver(fit).observe(list); addEventListener('load', home); addEventListener('pageshow', e => { if (e.persisted) used = false; home(); requestAnimationFrame(home); setTimeout(home, 250); }); if (!calm) requestAnimationFrame(draw);
+home(); fit(); new ResizeObserver(fit).observe(list); addEventListener('load', home); addEventListener('pageshow', e => { if (e.persisted) { used = false; if (awake) boot(); } home(); requestAnimationFrame(home); setTimeout(home, 250); }); if (!calm) requestAnimationFrame(draw);

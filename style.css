@@ -16,7 +16,7 @@ h1,h2,p,ul{margin:0;padding:0}h1,h2{font-weight:400}ul{list-style:none}
 button,a{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer}
 :focus-visible{outline:4px solid #fff;outline-offset:3px}
 
-#stage{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;opacity:0;transition:opacity .7s}.real #stage{opacity:1}
+#stage{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;opacity:0}.real.on #stage{opacity:1;animation:appear .45s}
 .cabinet{position:fixed;inset:0 0 auto;width:min(100%,176dvh);height:100vh;height:100dvh;margin:auto;overflow:hidden;display:grid;grid-template-rows:var(--sign) 30px minmax(0,1fr) var(--desk);padding:0 var(--side)}
 html:not(.js) .cabinet,.flat .cabinet{background:linear-gradient(90deg,rgb(0 0 0/.42),transparent calc(var(--side)*.4),rgb(255 255 255/.16) calc(var(--side)*.82),rgb(0 0 0/.3) var(--side),transparent calc(var(--side) + 1px),transparent calc(100% - var(--side) - 1px),rgb(0 0 0/.3) calc(100% - var(--side)),rgb(255 255 255/.16) calc(100% - var(--side)*.82),transparent calc(100% - var(--side)*.4),rgb(0 0 0/.42)),
   repeating-linear-gradient(153deg,var(--body) 0 26vh,var(--one) 26vh 31vh,var(--two) 31vh 38vh,var(--body) 38vh 41vh,var(--one) 41vh 42.4vh,var(--body) 42.4vh 60vh)}
@@ -82,7 +82,18 @@ dialog{border:0;padding:0;background:none;width:min(1240px,94vw);max-width:none;
 dialog div{display:flex;gap:10px;align-items:center;margin-top:14px}dialog p{flex:1;text-align:center;font-weight:500}dialog button{background:var(--paper);color:var(--dark);border:0;border-radius:10px;font-weight:700;padding:0 20px;min-height:46px}
 
 /* the tube warms up */
-.js .glass{animation:tube .7s cubic-bezier(.2,.8,.3,1)}@keyframes tube{0%{clip-path:inset(49.6% 0);filter:brightness(5)}45%{clip-path:inset(49% 0);filter:brightness(4)}100%{clip-path:inset(0);filter:none}}
+/* first the cabinet, then a dot, a line and the picture; until then a dark room */
+.js:not(.on) .cabinet{visibility:hidden;opacity:0}.on .cabinet{animation:appear .45s}@keyframes appear{0%{opacity:0}}
+#wait{display:none;position:fixed;inset:0;margin:auto;height:1em;text-align:center;font:400 12px/1 "Press Start 2P",monospace;text-transform:uppercase;color:#8d93a5}
+.js:not(.on) #wait{display:block;animation:appear .3s 1.5s both}.js:not(.on) body{background:#07080c}
+.on #art,.on #air,.on #games{animation:picture 1.05s .55s backwards}
+@keyframes picture{0%,34%{scale:1 .004;opacity:0}36%{scale:1 .004;opacity:1;filter:brightness(3);animation-timing-function:cubic-bezier(.3,0,.2,1)}72%{scale:1 1.05;filter:brightness(1.7)}86%{scale:1 .99}100%{scale:1 1;opacity:1;filter:brightness(1)}}
+.beam{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0}.beam:before,.beam:after{content:"";position:absolute;inset:0}
+.beam:before{background:radial-gradient(ellipse 50% 12% at 50% 50%,rgb(150 190 255/.75),transparent)}.beam:after{background:linear-gradient(90deg,#b9d2ff,#fff 25% 75%,#b9d2ff);border-radius:inherit}
+.on .beam{animation:beam 1.05s .55s}.on .beam:before{animation:halo 1.05s .55s backwards}.on .beam:after{animation:line 1.05s .55s backwards}
+@keyframes beam{0%,40%{opacity:1}72%,100%{opacity:0}}
+@keyframes halo{0%{scale:.04 .5;animation-timing-function:cubic-bezier(.5,0,.2,1)}34%{scale:1 1}72%,100%{scale:1 5}}
+@keyframes line{0%{scale:.008 .012}8%{scale:.012 .016;animation-timing-function:cubic-bezier(.6,0,.2,1)}34%{scale:1 .008}36%{scale:1 .008;animation-timing-function:cubic-bezier(.3,0,.2,1)}72%,100%{scale:1 1.05}}
 
 @media(min-width:1500px) and (min-height:960px){body{font-size:22px}.play{font-size:24px;padding:20px 40px 21px}.wait{padding:14px 30px}#snd{font-size:15px}.shots{grid-template-columns:repeat(4,minmax(0,clamp(200px,24dvh,320px)))}}
 @media(max-width:1000px){.kind{font-size:15px}}

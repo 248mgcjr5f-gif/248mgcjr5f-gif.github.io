@@ -14,15 +14,23 @@
 <link rel="preload" href="fonts/press-start-2p-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lilita-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
+<link rel="modulepreload" href="cabinet/three.js">
+<link rel="preload" href="cabinet/room.hdr" as="fetch" crossorigin>
+<link rel="preload" href="cabinet/vinyl-normal.jpg" as="image" crossorigin>
+<link rel="preload" href="cabinet/vinyl-rough.jpg" as="image" crossorigin>
+<link rel="preload" href="cabinet/walnut.jpg" as="image" crossorigin>
+<link rel="preload" href="cabinet/walnut-normal.jpg" as="image" crossorigin>
+<link rel="preload" href="cabinet/walnut-rough.jpg" as="image" crossorigin>
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="stage" aria-hidden="true"></canvas>
+<p id="wait" aria-hidden="true">Loading</p>
 <div class="cabinet">
   <a class="sign" href="#top"><h1>The Portfolio</h1></a>
   <div class="speaker"><i></i><button id="snd" type="button" aria-pressed="false">Sound off</button><i></i></div>
   <div class="bezel"><div class="glass">
-    <div id="art" aria-hidden="true"></div><canvas id="air" aria-hidden="true"></canvas>
+    <div id="art" aria-hidden="true"></div><canvas id="air" aria-hidden="true"></canvas><i class="beam" aria-hidden="true"></i>
     <main id="games" tabindex="0" aria-label="Games">
       <section class="game title" id="top" data-body="#3a5cc8" data-one="#ffe25a" data-two="#e8365a" data-air="spark">
         <h2>Select a game</h2>
@@ -118,7 +126,7 @@
   </nav>
 </div>
 <dialog id="box" aria-label="Screenshot"><img id="big" alt=""><div><button type="button" id="prev">Previous</button><p id="cap"></p><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div></dialog>
-<script src="site.js" defer></script>
-<script type="module" src="cabinet/cabinet.js"></script>
+<script src="site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="cabinet/cabinet.js" onerror="document.documentElement.classList.add('flat');window.dispatchEvent(new Event('cabinetshown'))"></script>
 </body>
 </html>

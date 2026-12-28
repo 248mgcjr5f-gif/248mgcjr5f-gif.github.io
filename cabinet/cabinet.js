@@ -32,7 +32,7 @@ async function start() {
   const lamp = new T.SpotLight(0xffe2bd, 900, 0, .62, .8, 2); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.radius = 5; lamp.shadow.bias = -.0004; lamp.shadow.normalBias = .02; scene.add(lamp, lamp.target);
   const tube = new T.RectAreaLight(0xffffff, 0, 1, 1); scene.add(tube);
 
-  let world, stick, caps = [], W, H, D;
+  let world, stick, signLamp, caps = [], W, H, D;
   const paper = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
   const asTex = (c, colour = true) => { const t = new T.CanvasTexture(c); t.anisotropy = aniso; if (colour) t.colorSpace = T.SRGBColorSpace; return t; };
 
@@ -85,7 +85,7 @@ async function start() {
 
     // sign: printed sheet behind acrylic, held by two metal strips
     const zm = zs * .96, signed = sign.height > 10, s0 = P(0, sign.top - 4, zm).y, s1 = P(0, sign.bottom, zm).y, art = signed && signArt(xi * 2, s0 - s1);
-    if (signed) { const lit = phy({ color: 0x0a0a0a, emissive: 0xffffff, emissiveMap: art, emissiveIntensity: 1.2, roughness: .16, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: .8 }), sheet = add(new T.PlaneGeometry(xi * 2, s0 - s1), lit); sheet.userData.own = true; sheet.position.set(0, (s0 + s1) / 2, zm); }
+    if (signed) { const lit = phy({ color: 0x0a0a0a, emissive: 0xffffff, emissiveMap: art, emissiveIntensity: 1.2, roughness: .16, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: .8 }), sheet = add(new T.PlaneGeometry(xi * 2, s0 - s1), signLamp = lit); sheet.userData.own = true; sheet.position.set(0, (s0 + s1) / 2, zm); }
     const lip = Math.min(.075, (s0 - s1) * .07); for (const y of [s0 - lip * .4, s1 + lip * .4]) { const o = add(new T.CylinderGeometry(lip, lip, xi * 2, 6, 1), M.alu); o.rotation.z = Math.PI / 2; o.scale.set(1, 1, .7); o.position.set(0, y, zm + .02); }
 
     // speaker panel with drilled holes, tilted under the sign
@@ -127,17 +127,20 @@ async function start() {
 
   // what site.js asks for: screen light, stick position, pressed buttons
   const now = { x: 0, y: 0, lit: 1, press: [0, 0, 0], light: new T.Color(0x3a5cc8) }, goal = window.cabinet = { x: 0, y: 0, lit: 1, press: [0, 0, 0], light: '#3a5cc8', draw: () => { if (!busy) { busy = true; last = performance.now(); requestAnimationFrame(frame); } } };
+  // switching on: the sign's fluorescent lamp stutters once, the screen lights the panel when the picture opens. Pairs of seconds and brightness.
+  const at = (k, s) => { let i = k.findIndex(p => p[0] > s); if (i < 0) return k.at(-1)[1]; if (!i) return k[0][1]; const [a, u] = k[i - 1], [b, v] = k[i]; return u + (v - u) * (s - a) / (b - a); };
+  const signOn = [[.1, 0], [.16, .7], [.24, .5], [.28, .08], [.44, .08], [.5, .85], [.9, 1]], tubeOn = [[.55, 0], [.62, .12], [.9, .35], [1.15, 1.9], [1.6, 1]];
   let busy = false, last = 0; const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, want = new T.Color(), white = new T.Color(1, 1, 1);
   function frame(n) {
     const f = calm ? 1 : 1 - Math.exp(-Math.min(.05, (n - last) / 1000) * 18); last = n; let left = 0; const ease = (o, k, v, s = 1) => { o[k] += (v - o[k]) * f * s; if (Math.abs(v - o[k]) < .002) o[k] = v; left += Math.abs(v - o[k]); };
     ease(now, 'x', goal.x); ease(now, 'y', goal.y); ease(now, 'lit', goal.lit, calm ? 1 : .4); goal.press.forEach((v, i) => ease(now.press, i, v)); want.set(goal.light).lerp(white, .4); for (const c of 'rgb') ease(now.light, c, want[c], calm ? 1 : .3);
-    stick.rotation.z = -now.x * .32; stick.rotation.x = now.y * .32; caps.forEach((c, i) => c.position.y = -now.press[i] * c.userData.sink); M.start.emissiveIntensity = now.lit * 1.5; tube.color.copy(now.light); tube.intensity = 3.2 * Math.min(1, .35 + innerWidth / 1600);
+    stick.rotation.z = -now.x * .32; stick.rotation.x = now.y * .32; caps.forEach((c, i) => c.position.y = -now.press[i] * c.userData.sink); const up = goal.since === undefined ? 0 : (n - goal.since) / 1000; if (up < 1.7 && goal.since !== undefined) left += 1; if (signLamp) signLamp.emissiveIntensity = 1.2 * at(signOn, up); M.start.emissiveIntensity = now.lit * 1.5 * at(signOn, up); tube.color.copy(now.light); tube.intensity = at(tubeOn, up) * 3.2 * Math.min(1, .35 + innerWidth / 1600);
     gl.render(scene, cam); if (left > 0) requestAnimationFrame(frame); else busy = false;
   }
   let wait; const refit = () => { build(); goal.draw(); }; build(); dispatchEvent(new Event('cabinetready')); now.light.set(goal.light).lerp(white, .4); goal.draw();
   new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(refit, 60); }).observe(document.querySelector('.cabinet'));
-  canvas.addEventListener('webglcontextlost', flat); requestAnimationFrame(() => document.documentElement.classList.add('real'));
+  canvas.addEventListener('webglcontextlost', flat); requestAnimationFrame(() => { document.documentElement.classList.remove('flat'); document.documentElement.classList.add('real'); dispatchEvent(new Event('cabinetshown')); });
 }
 // no 3D on this device: the drawn cabinet from style.css
-const flat = () => { document.documentElement.classList.remove('real'); document.documentElement.classList.add('flat'); };
+const flat = () => { document.documentElement.classList.remove('real'); document.documentElement.classList.add('flat'); dispatchEvent(new Event('cabinetshown')); };
 start().catch(e => { console.warn(e); flat(); });
