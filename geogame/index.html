@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>GeoGame</title>
+<meta name="claude:search" content="A geography quiz game with four modules: name all countries of a continent or the world, name the countries starting with a letter, name the US states, and guess a country from its shape. Players type or speak answers against the clock while a list and a blank map fill in with colour. Clean, rounded look in light or dark with a turning globe. Best times go on a top list. Similar to Sporcle, Seterra or Worldle.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GeoGame"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#101110">
+</head><body>
+
+<main id="home">
+  <div class="globe"><canvas id="globe" aria-hidden="true"></canvas></div>
+  <div class="menu">
+    <header><h1>GeoGame</h1><button id="openTop" class="ghost">Top lists</button></header>
+    <div id="modes"></div>
+  </div>
+</main>
+
+<main id="setup" hidden>
+  <header><button class="ghost" data-home>Back</button><h2 id="setupTitle"></h2></header>
+  <p id="setupText"></p>
+  <div id="options"></div>
+</main>
+
+<main id="game" hidden>
+  <header><button class="ghost" id="quit">Give up</button><h2 id="gameTitle"></h2><span id="count"></span><time id="clock"></time></header>
+  <div id="bar"><i></i></div>
+  <form id="answer" autocomplete="off">
+    <input id="field" type="text" aria-label="Type a name" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    <button type="button" id="mic" aria-pressed="false" aria-label="Answer by voice"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22M8.5 22h7"/></svg></button>
+  </form>
+  <p id="say" role="status"></p>
+  <section id="result" hidden></section>
+  <div class="board">
+    <div id="map"><svg id="svg" role="img" aria-label="Map that fills in as you name places"><g id="land"></g></svg><span id="tag" hidden></span>
+      <div class="zoom"><button data-z="1.7" aria-label="Zoom in">+</button><button data-z=".588" aria-label="Zoom out">−</button></div></div>
+    <div id="list"></div>
+  </div>
+</main>
+
+<main id="quiz" hidden>
+  <header><button class="ghost" data-home>Quit</button><h2>Guess the shape</h2><span id="qCount"></span><time id="qClock"></time></header>
+  <div id="track"></div>
+  <div class="ask"><svg id="shape" viewBox="0 0 1000 1000" role="img" aria-label="Outline of a mystery country"><path/></svg>
+    <div class="side"><div id="choices"></div><p id="qSay" role="status"></p><button id="next" hidden>Next shape</button></div></div>
+  <section id="qResult" hidden></section>
+</main>
+
+<main id="top" hidden>
+  <header><button class="ghost" data-home>Back</button><h2>Top lists</h2></header>
+  <label for="boardPick">Show the top list for</label>
+  <select id="boardPick"></select>
+  <ol id="rows"></ol>
+  <p id="topNote"></p>
+</main>
+
+<script src="d3-array.min.js"></script><script src="d3-geo.min.js"></script><script src="topojson-client.min.js"></script>
+<script src="data.js"></script><script src="art.js"></script><script src="scores.js"></script><script src="match.js"></script><script src="voice.js"></script><script src="map.js"></script><script src="app.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body></html>

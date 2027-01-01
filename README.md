@@ -18,6 +18,8 @@ Every visit starts with the cabinet switching on: nothing shows until the 3D cab
 
 `ski-you-later/` is a web export of the ski-you-later repository (commit 35437fb): export the Web preset with Godot 4.8 to `build/index.html`, run `python3 web/pack.py build`, copy `build/`. The page title there names elevenlabs.io, as the free licence of the sound effects asks. Not for commercial use until those sounds are replaced.
 
+`geogame/` is the installable version of GeoGame, a geography quiz: open it in Safari and add it to the home screen. It also plays offline. `app.mjs` in the GeoGame project makes this folder; do not edit it by hand, because `sw.js` only refreshes players' copies when a build gives it a new cache name. Maps: Natural Earth (public domain) through world-atlas and us-atlas (ISC). Code: d3-geo, d3-array and topojson-client (ISC). Font: Geist (SIL Open Font License). It is not on the cabinet screen yet.
+
 Fonts: Press Start 2P, Lilita One, Rubik, Racing Sans One, Bangers, Caprasimo, Saira Stencil One, Chango, Bowlby One, Barlow Condensed, Martian Mono and Fredoka (SIL Open Font License).
 
 Cabinet: three.js (MIT, see the end of `cabinet/three.js`). HDR photo `colorful_studio` and the materials `leather_red_02` and `black_walnut_veneer_02` are from Poly Haven (CC0).
